@@ -31,13 +31,12 @@ const LIFE_MS = 8000;
 const MAX_ON_SCREEN = 30;
 const MAX_TEXT = 60;
 const BUBBLE_MAX_WIDTH = 260;
-/** 보낸 사람마다 다른 바탕색. 겹쳐도 뒤 글자가 비치지 않게 불투명하다. */
-const TINTS = ['#CDE8D3', '#CFE0FB', '#F9D3DC', '#FBDFC6', '#C9EAE4', '#E2D5F7'];
 
 /** 가린 사람. 앱을 끄면 풀린다. */
 const hiddenSenders = new Set();
 
-const tintOf = (senderId) => TINTS[parseInt(senderId.slice(0, 4), 16) % TINTS.length];
+/** 보낸 사람마다 다른 바탕색. 겹쳐도 뒤 글자가 비치지 않게 불투명하다. */
+const tintOf = (senderId) => `hsl(${parseInt(senderId.slice(0, 4), 16) % 360}, 75%, 88%)`;
 
 function Bubble({ bubble, area, onDone, onLongPress }) {
   const reduceMotion = useReducedMotion();
@@ -232,8 +231,6 @@ const styles = StyleSheet.create({
   sky: {
     flex: 1,
     overflow: 'hidden',
-    borderRadius: 24,
-    backgroundColor: colors.primaryLight3,
   },
   bubbleSlot: {
     position: 'absolute',
