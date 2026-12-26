@@ -7,7 +7,7 @@ import {
   activateKeepAwakeAsync,
   deactivateKeepAwake,
 } from 'expo-keep-awake';
-import { api } from '../../../utils/api';
+import { api } from '../../../utils/timerApi';
 import {
   getTimerDayKey,
   saveDayToDb,
@@ -16,7 +16,6 @@ import {
   loadDayFromDb,
   timerDayBoundaryMs,
 } from '../../../utils/timerStorage';
-import { getGuideTimerDayPayload } from '../../../src/screens/UserGuide/guidePreviewData';
 import { cancelTimerRunningNotification } from '../../../utils/timerRunNotification';
 import {
   getTimerRuntimeState,
@@ -38,9 +37,7 @@ import {
   getOpenSessionStartedAtMs,
   getPayloadSignature,
   getPersistPayloadSignature,
-  getSecondsFromSixAM,
   injectSubjectSnapshotsIntoSessions,
-  normalizeClockSeconds,
   normalizeDayPayload,
   sessionToDerivedTimelineSeconds,
 } from './timerHelpers';
@@ -66,12 +63,7 @@ import {
 import { playPhaseEndSound, vibratePhaseEnd } from './phaseEndCue';
 import { appAlert } from '../../../utils/appAlert';
 
-export function useTimerDay({
-  isGuidePreview,
-  isFocused,
-  emitTimerStatus,
-  pushTimerToast,
-}) {
+export function useTimerDay({ isFocused }) {
   const [subjects, setSubjects] = useState(DEFAULT_SUBJECTS);
   const [tasks, setTasks] = useState(DEFAULT_TASKS);
   const [sessions, setSessions] = useState([]);
@@ -139,7 +131,6 @@ export function useTimerDay({
 
   const persistTimerSnapshot = useCallback(
     (reason, override = null) => {
-      if (isGuidePreview) return Promise.resolve(false);
       const snapshot = override ?? latestSnapshotRef.current;
       const dayKey = snapshot?.timerDayKey;
       if (!dayKey) return Promise.resolve(false);
@@ -175,7 +166,7 @@ export function useTimerDay({
       });
       return persistChainRef.current;
     },
-    [isGuidePreview],
+    [],
   );
 
   const requestImmediatePersist = useCallback((reason) => {
@@ -315,23 +306,6 @@ export function useTimerDay({
       setInitialLoadDone(true);
     };
 
-    if (isGuidePreview) {
-      const guide = getGuideTimerDayPayload();
-      const normalized = normalizeDayPayload(
-        {
-          sessions: guide.sessions,
-          subjects: guide.subjects,
-          tasks: guide.tasks,
-          totalElapsedMs: guide.totalElapsedMs,
-        },
-        guide.dayKey,
-      );
-      applyDayPayload(normalized, guide.dayKey);
-      return () => {
-        mounted = false;
-      };
-    }
-
     const dayKey = getTimerDayKey(new Date());
     loadDayFromDb(dayKey).then((data) => {
       if (mounted) applyDayPayload(data, dayKey);
@@ -339,10 +313,9 @@ export function useTimerDay({
     return () => {
       mounted = false;
     };
-  }, [isGuidePreview]);
+  }, []);
 
   useEffect(() => {
-    if (isGuidePreview) return;
     if (!initialLoadDone || selectedDayKey == null) return;
     if (selectedDayKey === todayKey) {
       setViewState(null);
@@ -379,13 +352,9 @@ export function useTimerDay({
     return () => {
       mounted = false;
     };
-  }, [selectedDayKey, todayKey, initialLoadDone, isGuidePreview]);
+  }, [selectedDayKey, todayKey, initialLoadDone]);
 
   useEffect(() => {
-    if (isGuidePreview) {
-      pendingImmediatePersistReasonRef.current = null;
-      return;
-    }
     if (
       !initialLoadDone ||
       timerDayKey == null ||
@@ -408,7 +377,6 @@ export function useTimerDay({
     subjects,
     tasks,
     persistTimerSnapshot,
-    isGuidePreview,
   ]);
 
   useEffect(() => {
@@ -438,7 +406,6 @@ export function useTimerDay({
   ]);
 
   useEffect(() => {
-    if (isGuidePreview) return undefined;
     const checkDayChange = () => {
       const nowKey = getTimerDayKey(new Date());
       if (timerDayKey != null && nowKey !== timerDayKey) {
@@ -485,7 +452,6 @@ export function useTimerDay({
     tasks,
     isRunning,
     performTimerDayRollover,
-    isGuidePreview,
     persistTimerSnapshot,
   ]);
 
@@ -575,7 +541,6 @@ export function useTimerDay({
     setIsRunning(false);
     if (!keepPresence) setPomoClockOn(false);
     requestImmediatePersist('pomo-close');
-    if (!keepPresence) emitTimerStatus('idle');
   };
 
   const openPomoInterval = (phase, subjectId) => {
@@ -601,14 +566,6 @@ export function useTimerDay({
     setSessions(nextSessions);
     setIsRunning(kind === 'study');
     setPomoClockOn(true);
-    if (kind === 'study') {
-      emitTimerStatus('studying', {
-        dayKey: latestSnapshotRef.current?.timerDayKey ?? getTimerDayKey(new Date()),
-        subjectId: subjectId ?? null,
-        subjectName: meta.subjectName,
-        startSeconds: normalizeClockSeconds(getSecondsFromSixAM(new Date()), 0),
-      });
-    }
     requestImmediatePersist('pomo-open');
   };
 
@@ -620,7 +577,6 @@ export function useTimerDay({
     setIsRunning(false);
     setPomoClockOn(false);
     requestImmediatePersist('pomo-reset');
-    emitTimerStatus('idle');
   };
 
   const pausePomoClock = () => {
@@ -649,7 +605,6 @@ export function useTimerDay({
     setIsRunning(false);
     setPomoClockOn(false);
     requestImmediatePersist('pause');
-    emitTimerStatus('idle');
     return true;
   };
 
@@ -660,7 +615,7 @@ export function useTimerDay({
       return;
     }
     stopOpenStudyRecord();
-  }, [requestImmediatePersist, emitTimerStatus]);
+  }, [requestImmediatePersist]);
 
   const startForSubject = (subjectId) => {
     if (pomoOnToday()) {
@@ -688,10 +643,6 @@ export function useTimerDay({
     const selectedSubject = subjects.find((s) => s.id === subjectId);
     const subjectName = selectedSubject?.name ?? null;
     const subjectColor = selectedSubject?.color ?? null;
-    const nowSecForFriends = normalizeClockSeconds(
-      getSecondsFromSixAM(new Date()),
-      0,
-    );
     const startWall = Date.now();
     setActiveSubjectId(subjectId);
     setIsRunning(true);
@@ -705,12 +656,6 @@ export function useTimerDay({
         endedAtMs: null,
       },
     ]);
-    emitTimerStatus('studying', {
-      dayKey: timerDayKey ?? getTimerDayKey(new Date()),
-      subjectId,
-      subjectName,
-      startSeconds: nowSecForFriends,
-    });
     requestImmediatePersist('timer-start');
   };
 
@@ -722,10 +667,6 @@ export function useTimerDay({
       closeOpenSession(open?.subjectId ?? activeSubjectId);
       requestImmediatePersist('subject-switch');
     }
-    const nowSecForFriends = normalizeClockSeconds(
-      getSecondsFromSixAM(new Date()),
-      0,
-    );
     const startWall = Date.now();
     setActiveSubjectId(null);
     setIsRunning(true);
@@ -739,12 +680,6 @@ export function useTimerDay({
         endedAtMs: null,
       },
     ]);
-    emitTimerStatus('studying', {
-      dayKey: timerDayKey ?? getTimerDayKey(new Date()),
-      subjectId: null,
-      subjectName: null,
-      startSeconds: nowSecForFriends,
-    });
     requestImmediatePersist('timer-start');
   };
 
@@ -765,16 +700,6 @@ export function useTimerDay({
   const pomoResetClock = () => {
     dropOpenInterval();
     pomodoroReset(timerSettingsToPomodoroConfig(getTimerSettings()));
-  };
-
-  const announceStudying = (subjectId) => {
-    const meta = subjectMeta(subjectId);
-    emitTimerStatus('studying', {
-      dayKey: latestSnapshotRef.current?.timerDayKey ?? getTimerDayKey(new Date()),
-      subjectId: subjectId ?? null,
-      subjectName: meta.subjectName,
-      startSeconds: normalizeClockSeconds(getSecondsFromSixAM(new Date()), 0),
-    });
   };
 
   const setPomodoroMode = (nextOn) => {
@@ -825,7 +750,6 @@ export function useTimerDay({
         setActiveSubjectId(subjectId ?? null);
         writeSnapshot({ activeSubjectId: subjectId ?? null });
       }
-      announceStudying(subjectId);
       return;
     }
 
@@ -873,8 +797,8 @@ export function useTimerDay({
           else if (cue === 'sound') playPhaseEndSound(notice);
           else if (cue !== 'none') publishPhaseEndNotice(notice);
         }
-        // 자동 시작이 켜져 다음 단계가 바로 돌면 방에 남긴다.
-        // 꺼져 있으면 알림 뒤에 출석을 끊고 스터디룸에서 나간다.
+        // 자동 시작이 켜져 다음 단계가 바로 돌면 출석을 이어 간다.
+        // 꺼져 있으면 알림 뒤에 출석을 끊는다.
         const stayInRoom = view.status === 'running';
         bridge.finishOpenInterval(ended.phase === 'focus', {
           keepPresence: stayInRoom,
@@ -1042,14 +966,13 @@ export function useTimerDay({
       api.post('/api/timer/heartbeat').catch((error) => {
         console.warn('[Timer] heartbeat 실패', error?.message || error);
       });
-      emitTimerStatus('heartbeat');
     };
     ping();
     const heartbeatInterval = setInterval(ping, TIMER_HEARTBEAT_MS);
     return () => {
       clearInterval(heartbeatInterval);
     };
-  }, [isRunning, pomoClockOn, emitTimerStatus]);
+  }, [isRunning, pomoClockOn]);
 
   useEffect(() => {
     const tag = 'youth-paper-timer';
@@ -1170,15 +1093,14 @@ export function useTimerDay({
                 endCurrentSession();
                 closeOpenSession(activeSubjectId);
                 setIsRunning(false);
-                emitTimerStatus('idle');
               }
               if (currentDayKey && currentDayKey !== timerDayKey) {
                 setTimerDayKey(currentDayKey);
                 setSelectedDayKey(currentDayKey);
               }
-              pushTimerToast(
-                '',
-                '백그라운드 유지 시간이 길어 세션이 자동으로 종료되었어요',
+              appAlert.alert(
+                '타이머 종료',
+                '앱을 오래 나가 있어서 공부 기록을 마무리했어요.',
               );
             } catch (error) {
               console.error('[Timer] close-incomplete 호출 실패:', error);
@@ -1213,12 +1135,10 @@ export function useTimerDay({
   }, [
     isRunning,
     activeSubjectId,
-    emitTimerStatus,
     timerDayKey,
     persistTimerSnapshot,
     performTimerDayRollover,
     bumpLiveElapsedResync,
-    pushTimerToast,
   ]);
 
   const goPrevDay = () => {

@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native';
 import { colors, fonts, fontSizes } from './colors';
 import { shadow } from './tokens';
+import { getScale } from './scale';
 export const getNormalize = (width) => {
-  const scale = width / 375;
+  const scale = getScale(width);
   return (size) => Math.round(scale * size);
 };
 

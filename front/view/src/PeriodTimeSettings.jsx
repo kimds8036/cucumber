@@ -4,7 +4,6 @@ import {
   Text,
   TouchableOpacity,
   ScrollView,
-  useWindowDimensions,
   Modal,
   Platform,
 } from 'react-native';
@@ -14,13 +13,11 @@ import PeriodTimesSkeleton from '../../components/common/PeriodTimesSkeleton';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import Feather from '@expo/vector-icons/Feather';
 import { Ionicons } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import SubHeader from '../frame/subHeader';
 import AppPopupModal from '../../components/common/AppPopupModal';
 import { colors } from '../../styles/colors';
 import { getNormalize } from '../../styles/frame.style';
 import { createNotificationSettingsStyles } from '../../styles/mypage.style';
-import { api } from '../../utils/api';
 import {
   defaultPeriodTimes,
   loadPeriodTimeSettings,
@@ -30,10 +27,8 @@ import {
   minutesToHhmm,
   hhmmToMinutes,
 } from '../../utils/widget/periodTimeSettings.js';
-import { clearTimetableLocalAndSync } from '../../utils/timetableSync';
-
-const TIMETABLE_CACHE_KEY = '@mypage_timetable_cache_v1';
-const TIMETABLE_CACHE_KEY_PREFIX = '@mypage_timetable_cache_v1:';
+import { resetTimetable } from '../../utils/timetableStore';
+import { useContentWidth } from '../../hooks/useContentWidth';
 
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
@@ -53,7 +48,7 @@ function TimeField({ label, value, onPress, normalize, styles }) {
 }
 
 const PeriodTimeSettings = ({ navigation }) => {
-  const { width } = useWindowDimensions();
+  const width = useContentWidth();
   const normalize = useMemo(() => getNormalize(width), [width]);
   const styles = useMemo(
     () => createStyles(normalize, width),
@@ -76,7 +71,6 @@ const PeriodTimeSettings = ({ navigation }) => {
     </View>
   );
 
-  const [userScope, setUserScope] = useState(null);
   const [periods, setPeriods] = useState([]);
   const [loadingPeriods, setLoadingPeriods] = useState(true);
   const [error, setError] = useState('');
@@ -105,37 +99,11 @@ const PeriodTimeSettings = ({ navigation }) => {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      let scope = null;
-      try {
-        const meRes = await api.get('/api/auth/me');
-        const me = meRes.data?.data;
-        scope =
-          me?.id != null
-            ? String(me.id)
-            : me?.username || me?.email || null;
-      } catch {
-        try {
-          const id = await AsyncStorage.getItem('@auth_user_id');
-          if (id) scope = String(id);
-        } catch {
-          // ignore
-        }
-      }
+    loadPeriodTimeSettings().then((saved) => {
       if (cancelled) return;
-      setUserScope(scope);
-      try {
-        const loaded = await loadPeriodTimeSettings(scope);
-        if (cancelled) return;
-        if (loaded?.periods?.length) {
-          setPeriods(loaded.periods);
-        } else {
-          setPeriods(defaultPeriodTimes(7));
-        }
-      } finally {
-        if (!cancelled) setLoadingPeriods(false);
-      }
-    })();
+      setPeriods(saved?.periods?.length ? saved.periods : defaultPeriodTimes(7));
+      setLoadingPeriods(false);
+    });
     return () => {
       cancelled = true;
     };
@@ -210,7 +178,7 @@ const PeriodTimeSettings = ({ navigation }) => {
     setSaving(true);
     setError('');
     try {
-      const result = await savePeriodTimeSettings(periods, userScope);
+      const result = await savePeriodTimeSettings(periods);
       if (!result.ok) {
         setError(result.message || '저장에 실패했어요.');
         return;
@@ -221,20 +189,12 @@ const PeriodTimeSettings = ({ navigation }) => {
     } finally {
       setSaving(false);
     }
-  }, [periods, userScope, navigation, loadingPeriods]);
-
-  const timetableCacheKey = useMemo(
-    () =>
-      userScope
-        ? `${TIMETABLE_CACHE_KEY_PREFIX}${userScope}`
-        : TIMETABLE_CACHE_KEY,
-    [userScope],
-  );
+  }, [periods, navigation, loadingPeriods]);
 
   const performResetTimetable = useCallback(async () => {
     setResetting(true);
     try {
-      await clearTimetableLocalAndSync(timetableCacheKey);
+      await resetTimetable();
       setShowResetModal(false);
       navigation.goBack();
     } catch (e) {
@@ -243,7 +203,7 @@ const PeriodTimeSettings = ({ navigation }) => {
     } finally {
       setResetting(false);
     }
-  }, [timetableCacheKey, navigation]);
+  }, [navigation]);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -325,7 +285,7 @@ const PeriodTimeSettings = ({ navigation }) => {
         <SectionHeader
           icon="refresh-outline"
           title="시간표 초기화"
-          description="저장된 시간표를 모두 지우고 처음부터 다시 설정할 수 있어요"
+          description="저장된 학교와 시간표를 모두 지우고 처음부터 다시 설정할 수 있어요"
         />
         <TouchableOpacity
           style={styles.resetCard}

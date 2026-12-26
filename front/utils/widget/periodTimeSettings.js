@@ -1,23 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { reloadWidgets, writePeriodTimeSettings } from './widgetBridge.js';
-import {
-  fetchPeriodTimesFromServer,
-  pushPeriodTimesToServer,
-} from '../timetableSync.js';
 
-export const PERIOD_TIME_SETTINGS_KEY_PREFIX = '@period_time_settings:';
-export const PERIOD_TIME_SETTINGS_KEY = '@period_time_settings';
+const PERIOD_TIME_SETTINGS_KEY = '@period_time_settings';
 
 /**
  * @typedef {{ periodNumber: number, startTime: string, endTime: string }} PeriodTimeConfig
  * @typedef {{ periods: PeriodTimeConfig[], updatedAt: string }} UserPeriodSettings
  */
-
-/** @param {string|number|null|undefined} userScope */
-export function periodTimeSettingsStorageKey(userScope) {
-  if (userScope == null || userScope === '') return PERIOD_TIME_SETTINGS_KEY;
-  return `${PERIOD_TIME_SETTINGS_KEY_PREFIX}${userScope}`;
-}
 
 /** "HH:mm" → minutes from midnight */
 export function hhmmToMinutes(hhmm) {
@@ -120,22 +109,11 @@ export function defaultPeriodTimes(count = 7) {
   return out;
 }
 
-/**
- * @param {string|number|null|undefined} userScope
- * @returns {Promise<UserPeriodSettings|null>}
- */
-export async function loadPeriodTimeSettings(userScope) {
-  const key = periodTimeSettingsStorageKey(userScope);
+/** @returns {Promise<UserPeriodSettings|null>} */
+export async function loadPeriodTimeSettings() {
   try {
-    const raw = await AsyncStorage.getItem(key);
-    if (!raw) {
-      if (key !== PERIOD_TIME_SETTINGS_KEY) {
-        const legacy = await AsyncStorage.getItem(PERIOD_TIME_SETTINGS_KEY);
-        if (legacy) return JSON.parse(legacy);
-      }
-      return null;
-    }
-    return JSON.parse(raw);
+    const raw = await AsyncStorage.getItem(PERIOD_TIME_SETTINGS_KEY);
+    return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
@@ -144,9 +122,8 @@ export async function loadPeriodTimeSettings(userScope) {
 /**
  * AsyncStorage + App Group 저장 후 위젯 리로드
  * @param {PeriodTimeConfig[]} periods
- * @param {string|number|null|undefined} userScope
  */
-export async function savePeriodTimeSettings(periods, userScope) {
+export async function savePeriodTimeSettings(periods) {
   const validation = validatePeriodTimeSettings(periods);
   if (!validation.ok) return validation;
 
@@ -162,66 +139,11 @@ export async function savePeriodTimeSettings(periods, userScope) {
     updatedAt: new Date().toISOString(),
   };
 
-  const key = periodTimeSettingsStorageKey(userScope);
-  await AsyncStorage.setItem(key, JSON.stringify(payload));
+  await AsyncStorage.setItem(
+    PERIOD_TIME_SETTINGS_KEY,
+    JSON.stringify(payload),
+  );
   await writePeriodTimeSettings(payload);
   await reloadWidgets();
-  pushPeriodTimesToServer(payload.periods).catch((e) => {
-    console.warn('[periodTimeSettings] 서버 저장 실패:', e?.message || e);
-  });
   return { ok: true, payload };
-}
-
-/**
- * 서버 교시 시간이 더 최신이면 로컬·위젯 갱신. 로컬만 있으면 서버 업로드.
- * @param {string|number|null|undefined} userScope
- * @returns {Promise<UserPeriodSettings|null>}
- */
-export async function hydratePeriodTimesFromServer(userScope) {
-  const key = periodTimeSettingsStorageKey(userScope);
-  try {
-    const server = await fetchPeriodTimesFromServer();
-    let local = null;
-    try {
-      const raw = await AsyncStorage.getItem(key);
-      if (raw) local = JSON.parse(raw);
-    } catch {
-      local = null;
-    }
-
-    const serverHasData =
-      Array.isArray(server?.periods) && server.periods.length > 0;
-    const localHasData =
-      Array.isArray(local?.periods) && local.periods.length > 0;
-
-    if (serverHasData) {
-      const serverTs = server.updatedAt
-        ? new Date(server.updatedAt).getTime()
-        : 0;
-      const localTs = local?.updatedAt
-        ? new Date(local.updatedAt).getTime()
-        : 0;
-      if (!localHasData || serverTs >= localTs) {
-        /** @type {UserPeriodSettings} */
-        const payload = {
-          periods: server.periods,
-          updatedAt: server.updatedAt || new Date().toISOString(),
-        };
-        await AsyncStorage.setItem(key, JSON.stringify(payload));
-        await writePeriodTimeSettings(payload);
-        await reloadWidgets();
-        return payload;
-      }
-    }
-
-    if (localHasData) {
-      pushPeriodTimesToServer(local.periods).catch(() => {});
-      return local;
-    }
-
-    return null;
-  } catch (e) {
-    console.warn('[periodTimeSettings] 서버 동기화 실패:', e?.message || e);
-    return null;
-  }
 }

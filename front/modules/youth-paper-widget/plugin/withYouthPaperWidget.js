@@ -199,15 +199,6 @@ function withAndroidAppWidget(config) {
       );
       ensureDirSync(javaDir);
       fs.writeFileSync(
-        path.join(javaDir, 'MealWidgetReceiver.java'),
-        [
-          'package com.ucost.YouthPaper.widget;',
-          '',
-          'public class MealWidgetReceiver extends expo.modules.youthpaperwidget.MealWidgetReceiver {}',
-          '',
-        ].join('\n'),
-      );
-      fs.writeFileSync(
         path.join(javaDir, 'TimetableWidgetReceiver.java'),
         [
           'package com.ucost.YouthPaper.widget;',
@@ -268,11 +259,6 @@ function withAndroidAppWidget(config) {
     if (refreshIdx >= 0) app.receiver[refreshIdx] = refreshNode;
     else app.receiver.push(refreshNode);
     const receivers = [
-      {
-        name: 'com.ucost.YouthPaper.widget.MealWidgetReceiver',
-        label: '급식',
-        xml: '@xml/youth_paper_meal_widget_info',
-      },
       {
         name: 'com.ucost.YouthPaper.widget.TimetableWidgetReceiver',
         label: '시간표 (오늘)',

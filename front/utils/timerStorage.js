@@ -1,9 +1,8 @@
 /**
- * 타이머 서버 저장/조회 유틸
+ * 타이머 저장/조회 유틸 (이 휴대폰 안에만 저장)
  * - 하루 기준: 오전 6시 ~ 익일 05:59
- * - 로컬 캐시를 사용하지 않고 서버 API만 사용
  */
-import { api } from './api';
+import { api } from './timerApi';
 
 const TIMER_TIMEZONE = 'Asia/Seoul';
 
@@ -166,10 +165,6 @@ export async function saveDayToDb(dayKey, payload, options = {}) {
   }
 }
 
-/**
- * 전날 및 그 이전 날짜 데이터는 DB에서 조회. 오늘은 로컬만 사용.
- * dayKey가 오늘보다 이전이면 DB, 오늘이면 null(로컬에서 로드), 미래면 로컬 시도.
- */
 export async function loadDayFromDb(dayKey) {
   try {
     const res = await api.get('/api/timer/day', { params: { dayKey } });
@@ -178,12 +173,6 @@ export async function loadDayFromDb(dayKey) {
     const normalized = normalizeLoadedPayload(data, dayKey);
     return normalized;
   } catch (e) {
-    // 로그인되지 않은 상태(토큰 없음)에서 타이머 화면을 볼 때는
-    // 인증 오류(401)는 자연스러운 상황이므로 조용히 무시한다.
-    const status = e?.response?.status;
-    if (status === 401) {
-      return null;
-    }
     console.error('[Timer] loadDayFromDb 실패', e?.response?.data || e.message);
     return null;
   }

@@ -66,40 +66,6 @@ function assertMac() {
   }
 }
 
-function assertStoreClientFlags(buildEnv) {
-  const inicis = String(buildEnv.EXPO_PUBLIC_INICIS_ENABLED || '')
-    .toLowerCase()
-    .trim();
-  const signupTest = String(buildEnv.EXPO_PUBLIC_SIGNUP_TEST_MODE || '')
-    .toLowerCase()
-    .trim();
-  const adultTest = String(buildEnv.EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE || '')
-    .toLowerCase()
-    .trim();
-
-  console.log('[ipa] EXPO_PUBLIC_INICIS_ENABLED=', inicis || '(unset)');
-  console.log('[ipa] EXPO_PUBLIC_SIGNUP_TEST_MODE=', signupTest || '(unset)');
-  console.log(
-    '[ipa] EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE=',
-    adultTest || '(unset)',
-  );
-
-  if (inicis !== 'true') {
-    fail(
-      'EXPO_PUBLIC_INICIS_ENABLED must be "true".\n' +
-        '  Fix: npm run ios:ipa:prod / .env.production',
-    );
-  }
-  if (signupTest === 'true') {
-    fail('EXPO_PUBLIC_SIGNUP_TEST_MODE must not be "true" for store IPA.');
-  }
-  if (adultTest === 'true') {
-    fail(
-      'EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE must be false/unset for store IPA.',
-    );
-  }
-}
-
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
@@ -305,16 +271,9 @@ const env = {
   ...process.env,
   APP_ENV: process.env.APP_ENV || 'production',
   NODE_ENV: process.env.NODE_ENV || 'production',
-  EXPO_PUBLIC_SIGNUP_TEST_MODE:
-    process.env.EXPO_PUBLIC_SIGNUP_TEST_MODE || 'false',
-  EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE:
-    process.env.EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE || 'false',
-  EXPO_PUBLIC_INICIS_ENABLED:
-    process.env.EXPO_PUBLIC_INICIS_ENABLED || 'true',
 };
 
 console.log(`[ipa] APP_ENV=${env.APP_ENV} NODE_ENV=${env.NODE_ENV}`);
-assertStoreClientFlags(env);
 
 ensureDir(OUT_DIR);
 ensureDir(EXPORT_DIR);

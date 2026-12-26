@@ -1,15 +1,16 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native';
 import { colors, fontSizes, fonts } from './colors';
+import { getScale } from './scale';
 
 // normalize 함수를 export하여 컴포넌트에서 사용
 export const getNormalize = (width) => {
-  const scale = width / 375;
+  const scale = getScale(width);
   return (size) => Math.round(scale * size);
 };
 
 // 동적 스타일 생성 함수
 export const createHeaderStyles = (width, height) => {
-  const scale = width / 375;
+  const scale = getScale(width);
   const normalize = (size) => Math.round(scale * size);
   const SPACING_H = width * 0.04;
 
@@ -67,7 +68,7 @@ export const createHeaderStyles = (width, height) => {
 export const FOOTER_HEIGHT = 65;
 
 export const createFooterStyles = (width, height) => {
-  const scale = width / 375;
+  const scale = getScale(width);
   const normalize = (size) => Math.round(scale * size);
 
   return StyleSheet.create({
@@ -106,7 +107,7 @@ export const createFooterStyles = (width, height) => {
 
 // 서브 헤더 스타일 (뒤로가기 + 제목 + 경계선)
 export const createSubHeaderStyles = (width, height) => {
-  const scale = width / 375;
+  const scale = getScale(width);
   const normalize = (size) => Math.round(scale * size);
 
   return StyleSheet.create({
@@ -165,7 +166,7 @@ export const createSubHeaderStyles = (width, height) => {
 
 // 서브 푸터 스타일 (완료 버튼)
 export const createSubFooterStyles = (width, height) => {
-  const scale = width / 375;
+  const scale = getScale(width);
   const normalize = (size) => Math.round(scale * size);
 
   return StyleSheet.create({

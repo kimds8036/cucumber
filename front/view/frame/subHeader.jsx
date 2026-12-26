@@ -3,12 +3,12 @@ import {
   View,
   Text,
   TouchableOpacity,
-  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Feather from '@expo/vector-icons/Feather';
 import { createSubHeaderStyles, getNormalize } from '../../styles/frame.style';
 import { colors } from '../../styles/colors';
+import { useContentWidth } from '../../hooks/useContentWidth';
 
 const SubHeader = ({
   title,
@@ -25,7 +25,7 @@ const SubHeader = ({
   rightDisabled,
   titleElement, // 제목 자리에 커스텀 요소(검색창 등)를 넣고 싶을 때 사용
 }) => {
-  const { width } = useWindowDimensions();
+  const width = useContentWidth();
   const styles = useMemo(() => createSubHeaderStyles(width, 0), [width]);
   const normalize = useMemo(() => getNormalize(width), [width]);
   const hasRight = rightButtonText || rightIcon || rightElement;

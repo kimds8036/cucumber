@@ -2,7 +2,7 @@
  * 공부 잔디 — study_days 집계.
  * 반환은 { 'YYYY-MM-DD': 공부한 초 }.
  */
-import { api } from '../../../utils/api';
+import { api } from '../../../utils/timerApi';
 import { getTimerDayKey } from '../../../utils/timerStorage';
 
 let memberSinceKey = null;

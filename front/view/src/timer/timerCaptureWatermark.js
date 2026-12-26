@@ -16,7 +16,7 @@ function isHttpUri(uri) {
  */
 export function preloadTimerCaptureWatermark() {
   if (!watermarkPreloadPromise) {
-    const source = Image.resolveAssetSource(TIMER_CAPTURE_WATERMARK);
+    const source = Image.resolveAssetSource?.(TIMER_CAPTURE_WATERMARK);
     const uri = source?.uri;
     watermarkPreloadPromise = isHttpUri(uri)
       ? Image.prefetch(uri).catch((error) => {

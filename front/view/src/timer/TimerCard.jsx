@@ -9,8 +9,6 @@ import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { colors, fonts } from '../../../styles/colors';
 import { DEBUG_TIMER_CARD_OUTLINE } from '../../../styles/timer';
-import { GuideFocusTarget } from '../../../components/guide/GuideFocusTarget';
-import { GUIDE_FOCUS_TARGETS as T } from '../../../src/screens/UserGuide/guideFocusTargets';
 import { tdb, formatHMS } from './timerHelpers';
 import { usePomodoro } from '../../../hooks/usePomodoro';
 import {
@@ -228,7 +226,6 @@ export default function TimerCard({
   canGoNextDay,
   setShowCalendar,
   handleSaveAsImage,
-  onOpenStudyRoom,
   toggleTimer,
   onPomodoroMode,
   onPomodoroSkip,
@@ -236,7 +233,6 @@ export default function TimerCard({
   weeklyRate = 0,
   streakDays = 0,
   onOpenSettings,
-  registerGuideTarget = true,
 }) {
   const { settings, ready, update } = useTimerSettings();
   const pomo = usePomodoro();
@@ -265,11 +261,9 @@ export default function TimerCard({
   );
   const pomoFilled = Math.min(pomoDots, pomo.focusCountInCycle || 0);
   const pomoCurrentDot = isBreak ? pomoFilled - 1 : pomoFilled;
-  const CardShell = registerGuideTarget ? GuideFocusTarget : View;
 
   return (
-    <CardShell
-      {...(registerGuideTarget ? { name: T.TIMER_TIMER_CARD } : null)}
+    <View
       collapsable={false}
       style={[styles.timerCard, tdb('#34C759')]}
     >
@@ -566,29 +560,7 @@ export default function TimerCard({
             </View>
           </View>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.timerMenuItem}
-          onPress={onOpenStudyRoom}
-          activeOpacity={0.7}
-          accessibilityLabel="스터디 카페 입장"
-        >
-          <View style={styles.timerMenuIconBox}>
-            <MaterialCommunityIcons
-              name="door-open"
-              size={normalize(22)}
-              color={colors.subcolor}
-            />
-          </View>
-          <View style={styles.timerMenuTextCol}>
-            <Text style={styles.timerMenuLabel} numberOfLines={1}>
-              스터디 카페
-            </Text>
-            <Text style={styles.timerMenuValue} numberOfLines={1}>
-              입장하기
-            </Text>
-          </View>
-        </TouchableOpacity>
       </View>
-    </CardShell>
+    </View>
   );
 }

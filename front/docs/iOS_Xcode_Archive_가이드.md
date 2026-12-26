@@ -4,10 +4,15 @@
 > EAS 없이 Mac + Xcode에서 **Archive → App Store Connect** 올리는 방법과,  
 > 지금까지 쓰던 **EAS production 빌드와 안 겹치게** 확인할 항목을 정리합니다.
 
-**명령 한 줄로 IPA 뽑기(자동화):** 저장소 루트 [`docs/ios빌드.md`](../../docs/ios빌드.md)  
-→ `cd front && IOS_BUILD_NUMBER=<번호> npm run ios:ipa:prod`
+**명령 한 줄로 IPA 뽑기:** `cd front && IOS_BUILD_NUMBER=<번호> npm run ios:ipa:prod`
 
-관련 문서: [`빌드_EXPO_PUBLIC_체크리스트.md`](./빌드_EXPO_PUBLIC_체크리스트.md) · [`릴리스_노트.md`](./릴리스_노트.md)
+> **이 브랜치(youth-paper-lite)에서 처음 빌드할 때만**
+> 예전 버전의 `front/ios`에는 지금은 없는 라이브러리(Firebase, 카카오 로그인, 광고 등)가 들어 있어 그대로 쓸 수 없습니다.
+> 1. `front/ios`를 다른 곳에 백업합니다.
+> 2. `front`에서 `npm install` 후 `npx expo prebuild --platform ios --clean`을 한 번 실행합니다.
+> 3. [위젯 타깃 복구 체크리스트](./위젯_iOS_타깃_복구_체크리스트.md)대로 위젯 타깃을 다시 추가합니다.
+>
+> 그다음부터는 아래 내용대로 `prebuild --clean`을 하지 않습니다.
 
 ---
 
@@ -98,47 +103,19 @@ WidgetBackgroundScheduler.scheduleAll()
 EAS production env (`eas.json`):
 
 - `APP_ENV=production`
-- `EXPO_PUBLIC_SIGNUP_TEST_MODE=false`
-- `EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE=false`
-- `EXPO_PUBLIC_INICIS_ENABLED=true`
+- `EXPO_PUBLIC_API_URL` = 새 Railway 서비스의 https 주소 (EAS 환경 변수에 등록)
 
-Xcode Archive는 EAS env를 자동으로 안 넣습니다.  
-**Release 번들을 만들기 전**에 터미널에서 한 번 맞춰 두는 것을 권장합니다.
+Xcode Archive는 이 값을 자동으로 넣지 않습니다. `front/.env.production`에 주소를 적고 확인합니다.
 
 ```bash
-cd /Users/sage/cucumber/front
-
-# 프로덕션 API URL 확인
-APP_ENV=production npm run env:print:prod
-
-# (권장) 프로덕션으로 네이티브 실행/번들 한 번 맞추기
-APP_ENV=production \
-EXPO_PUBLIC_SIGNUP_TEST_MODE=false \
-EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE=false \
-EXPO_PUBLIC_INICIS_ENABLED=true \
-npx expo export:embed --platform ios
+cd front
+npm run env:print:prod   # 서버 주소가 없으면 여기서 멈춘다
 ```
-
-또는 Xcode Archive 직전에:
-
-```bash
-cd /Users/sage/cucumber/front
-APP_ENV=production \
-EXPO_PUBLIC_SIGNUP_TEST_MODE=false \
-EXPO_PUBLIC_SIGNUP_ADULT_TEST_MODE=false \
-EXPO_PUBLIC_INICIS_ENABLED=true \
-npx expo run:ios --configuration Release --device
-```
-
-> 이미 `ios`가 Release용으로 잘 빌드된 상태면, Xcode에서 Archive만 해도 됩니다.  
-> 다만 **개발용으로만** 돌리다가 Archive하면 develop API가 들어갈 수 있으니, 스토어용이면 위 env를 꼭 맞춥니다.
-
-상세 플래그: [`빌드_EXPO_PUBLIC_체크리스트.md`](./빌드_EXPO_PUBLIC_체크리스트.md)
 
 ### 5) Pods / 위젯 소스
 
 ```bash
-cd /Users/sage/cucumber/front/ios
+cd front/ios
 pod install
 ```
 
@@ -169,7 +146,7 @@ pod install
 ### STEP 1 — 프로젝트 열기
 
 ```bash
-cd /Users/sage/cucumber/front
+cd front
 xed ios
 ```
 
@@ -305,7 +282,7 @@ Xcode로 한 번 올렸어도 EAS production은 그대로 쓸 수 있습니다.
 [ ] Team / Bundle ID / App Group 확인
 [ ] Destination = Any iOS Device (arm64)
 [ ] AppDelegate: import YouthPaperWidget 있거나, Scheduler 호출 제거
-[ ] APP_ENV=production + EXPO_PUBLIC_* 스토어용 플래그
+[ ] .env.production에 EXPO_PUBLIC_API_URL
 [ ] pod install 완료
 [ ] Product → Archive → Distribute → App Store Connect
 [ ] TestFlight 처리 완료 후 심사 (또는 내부 테스트)
@@ -317,13 +294,13 @@ Xcode로 한 번 올렸어도 EAS production은 그대로 쓸 수 있습니다.
 
 ```bash
 # 워크스페이스 열기
-cd /Users/sage/cucumber/front && xed ios
+cd front && xed ios
 
 # Pods
-cd /Users/sage/cucumber/front/ios && pod install
+cd front/ios && pod install
 
 # 프로덕션 API 확인
-cd /Users/sage/cucumber/front && APP_ENV=production npm run env:print:prod
+cd front && npm run env:print:prod
 ```
 
 Bundle ID: `com.ucost.YouthPaper`  

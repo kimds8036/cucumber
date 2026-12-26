@@ -127,7 +127,6 @@ export default function TimerDayRecordSheet({
             displaySessions={displaySessions}
             displaySubjects={displaySubjects}
             dayKey={dayKey}
-            guideTarget={false}
           />
         </View>
       );
@@ -154,7 +153,6 @@ export default function TimerDayRecordSheet({
           setShowAddSubject={noop}
           openAddTaskForSubject={noop}
           setTaskStatus={noop}
-          guideTarget={false}
         />
       </View>
     );

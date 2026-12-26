@@ -1,5 +1,5 @@
 /**
- * 타이머 설정 — 뽀모도로 · 스터디 카페 성별
+ * 타이머 설정 — 뽀모도로
  * 값은 기기 캐시에 남겨 앱을 다시 열어도 유지한다.
  */
 import React, { useMemo } from 'react';
@@ -9,7 +9,6 @@ import {
   ScrollView,
   Switch,
   TouchableOpacity,
-  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -17,21 +16,7 @@ import SubHeader from '../../frame/subHeader';
 import { colors } from '../../../styles/colors';
 import { createTimerSettingsStyles, getNormalize } from '../../../styles/timer';
 import { shiftTimerSetting, useTimerSettings } from './timerSettingsStorage';
-
-const GENDER_OPTIONS = [
-  { key: 'girl', label: '여자' },
-  { key: 'boy', label: '남자' },
-];
-
-const GRAPHICS_OPTIONS = [
-  { key: 'low', label: '낮음' },
-  { key: 'high', label: '높음' },
-];
-
-const GRAPHICS_DESC = {
-  low: '발열과 배터리 소모가 가장 적어요 (권장)',
-  high: '화면이 더 선명하고 그림자·물 반사가 좋아져요. 기기가 조금 더 따뜻해질 수 있어요',
-};
+import { useContentWidth } from '../../../hooks/useContentWidth';
 
 const PHASE_END_CUES = [
   { key: 'sound', label: '소리' },
@@ -60,15 +45,14 @@ const POMODORO_ROWS = [
 ];
 
 export default function TimerSettings({ navigation }) {
-  const { width } = useWindowDimensions();
+  const width = useContentWidth();
   const normalize = useMemo(() => getNormalize(width), [width]);
   const styles = useMemo(
     () => createTimerSettingsStyles(width, normalize),
     [width, normalize],
   );
   const { settings, ready, update } = useTimerSettings();
-  const { pomodoroOn, autoStart, phaseEndCue, gender, cafeGraphics } = settings;
-  const graphics = cafeGraphics || 'low';
+  const { pomodoroOn, autoStart, phaseEndCue } = settings;
 
   const switchColors = {
     trackColor: { false: colors.textLight1, true: colors.primary },
@@ -166,71 +150,6 @@ export default function TimerSettings({ navigation }) {
                       ]}
                     >
                       {cue.label}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-          </View>
-        </View>
-
-        <Text style={styles.sectionTitle}>스터디 카페 성별</Text>
-        <Text style={styles.footNote}>
-          선택한 캐릭터는 이 기기에 저장되고, 스터디 카페에 보여요
-        </Text>
-        <View style={styles.card}>
-          <View style={styles.genderRow}>
-            {GENDER_OPTIONS.map((opt) => {
-              const active = gender === opt.key;
-              const girl = opt.key === 'girl';
-              return (
-                <TouchableOpacity
-                  key={opt.key}
-                  style={[
-                    styles.genderOption,
-                    active && (girl ? styles.genderOptionFemale : styles.genderOptionMale),
-                  ]}
-                  onPress={() => update({ gender: opt.key })}
-                  activeOpacity={0.8}
-                  disabled={!ready}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: active }}
-                >
-                  <Ionicons
-                    name={girl ? 'female' : 'male'}
-                    size={normalize(28)}
-                    color={girl ? colors.female : colors.male}
-                    style={{ marginBottom: normalize(6), opacity: active ? 1 : 0.45 }}
-                  />
-                  <Text style={[styles.genderLabel, active && styles.genderLabelActive]}>
-                    {opt.label}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        </View>
-
-        <Text style={styles.sectionTitle}>스터디 카페 그래픽 품질</Text>
-        <Text style={styles.footNote}>다음에 스터디 카페에 들어갈 때부터 적용돼요</Text>
-        <View style={styles.card}>
-          <View style={styles.cueBlock}>
-            <Text style={styles.rowDesc}>{GRAPHICS_DESC[graphics] || GRAPHICS_DESC.low}</Text>
-            <View style={styles.cueRow}>
-              {GRAPHICS_OPTIONS.map((opt) => {
-                const active = graphics === opt.key;
-                return (
-                  <TouchableOpacity
-                    key={opt.key}
-                    style={[styles.cueChip, active && styles.cueChipActive]}
-                    onPress={() => update({ cafeGraphics: opt.key })}
-                    disabled={!ready}
-                    activeOpacity={0.8}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected: active }}
-                  >
-                    <Text style={[styles.cueChipText, active && styles.cueChipTextActive]}>
-                      {opt.label}
                     </Text>
                   </TouchableOpacity>
                 );

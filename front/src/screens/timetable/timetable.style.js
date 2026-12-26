@@ -1,8 +1,9 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { colors, fonts, fontSizes } from '../../../styles/colors';
+import { getScale } from '../../../styles/scale';
 
 const normalize = (size) =>
-  Math.round((Dimensions.get('window').width / 375) * size);
+  Math.round(getScale(Dimensions.get('window').width) * size);
 
 export const DAYS = ['월', '화', '수', '목', '금'];
 export const PERIODS = [1, 2, 3, 4, 5, 6, 7];

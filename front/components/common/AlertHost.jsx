@@ -166,7 +166,7 @@ export default function AlertHost() {
             <TouchableOpacity
               key={`${text}-${idx}`}
               style={{
-                flex: buttons.length > 2 ? 0 : 1,
+                flex: buttons.length > 2 ? undefined : 1,
                 height: 42,
                 borderRadius: 10,
                 backgroundColor: isDestructive

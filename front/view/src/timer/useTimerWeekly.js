@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { api } from '../../../utils/api';
+import { api } from '../../../utils/timerApi';
 import { getTimerDayKey } from '../../../utils/timerStorage';
 import { TIMER_WEEKLY_ITEM_MAX } from './timerHelpers';
 

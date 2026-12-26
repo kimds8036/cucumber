@@ -88,7 +88,6 @@ const TimerLiveScrollInnerComponent = function TimerLiveScrollInner({
   canGoNextDay,
   setShowCalendar,
   handleSaveAsImage,
-  onOpenStudyRoom,
   toggleTimer,
   onPomodoroMode,
   pauseTimer,
@@ -108,7 +107,6 @@ const TimerLiveScrollInnerComponent = function TimerLiveScrollInner({
   streakDays,
   grassRefreshSec,
   onOpenSettings,
-  registerGuideTarget = true,
 }) {
   const liveExtraMs = useContext(LiveElapsedMsContext);
   const displayTotalMs = isViewingToday
@@ -142,7 +140,6 @@ const TimerLiveScrollInnerComponent = function TimerLiveScrollInner({
         canGoNextDay={canGoNextDay}
         setShowCalendar={setShowCalendar}
         handleSaveAsImage={handleSaveAsImage}
-        onOpenStudyRoom={onOpenStudyRoom}
         toggleTimer={toggleTimer}
         onPomodoroMode={onPomodoroMode}
         onPomodoroSkip={pomoSkip}
@@ -150,7 +147,6 @@ const TimerLiveScrollInnerComponent = function TimerLiveScrollInner({
         weeklyRate={weekly?.rate ?? 0}
         streakDays={streakDays ?? 0}
         onOpenSettings={onOpenSettings}
-        registerGuideTarget={registerGuideTarget}
       />
     );
   }
@@ -320,7 +316,6 @@ export function TimerLivePlannerCapture({
                   displaySessions={displaySessions}
                   displaySubjects={displaySubjects}
                   dayKey={selectedDayKey}
-                  guideTarget={false}
                   showHint={false}
                   variant="capture"
                 />

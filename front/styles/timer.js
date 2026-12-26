@@ -1,6 +1,7 @@
 import { StyleSheet, Platform } from 'react-native';
 import { colors, fonts, fontSizes } from './colors';
 import { shadow } from './tokens';
+import { getScale } from './scale';
 
 /** 모달 시트 상단 — colors.text 기준 (tokens.shadow 와 동일 톤) */
 const friendModalSheetShadow = (normalize) =>
@@ -15,7 +16,7 @@ const friendModalSheetShadow = (normalize) =>
   });
 
 export const getNormalize = (width) => {
-  const scale = width / 375;
+  const scale = getScale(width);
   return (size) => Math.round(scale * size);
 };
 
@@ -2296,7 +2297,7 @@ export const createTimerModalsStyles = (normalize) =>
     },
   });
 
-/** 타이머 설정 화면 — 뽀모도로 · 스터디 카페 성별 */
+/** 타이머 설정 화면 — 뽀모도로 */
 export const createTimerSettingsStyles = (width, normalize) =>
   StyleSheet.create({
     root: {
@@ -2374,49 +2375,6 @@ export const createTimerSettingsStyles = (width, normalize) =>
     },
     stepperValueDisabled: {
       color: colors.textLight3,
-    },
-    genderRow: {
-      flexDirection: 'row',
-      gap: normalize(8),
-      paddingVertical: normalize(14),
-    },
-    genderOption: {
-      flex: 1,
-      alignItems: 'center',
-      paddingVertical: normalize(12),
-      borderWidth: 1,
-      borderColor: colors.textLight1,
-      borderRadius: normalize(12),
-      backgroundColor: colors.white,
-    },
-    genderOptionFemale: {
-      borderColor: colors.female,
-      backgroundColor: colors.red,
-    },
-    genderOptionMale: {
-      borderColor: colors.male,
-      backgroundColor: colors.blue,
-    },
-    genderImage: {
-      width: normalize(48),
-      height: normalize(48),
-      marginBottom: normalize(6),
-    },
-    genderRandomBox: {
-      width: normalize(48),
-      height: normalize(48),
-      marginBottom: normalize(6),
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    genderLabel: {
-      fontSize: normalize(fontSizes.lg),
-      fontFamily: fonts.regular,
-      color: colors.textLight4,
-    },
-    genderLabelActive: {
-      fontFamily: fonts.bold,
-      color: colors.text,
     },
     cueBlock: {
       paddingTop: normalize(14),

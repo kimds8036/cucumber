@@ -8,9 +8,6 @@ const STORAGE_KEY = 'timerSettings:v1';
 
 export const PHASE_END_CUES = ['sound', 'vibrate', 'popup', 'none'];
 
-/** 스터디 카페 그래픽 품질. low가 기본(발열 적음) */
-export const CAFE_GRAPHICS_LEVELS = ['low', 'high'];
-
 export const DEFAULT_TIMER_SETTINGS = {
   pomodoroOn: false,
   autoStart: false,
@@ -19,10 +16,6 @@ export const DEFAULT_TIMER_SETTINGS = {
   shortBreakMin: 5,
   longBreakMin: 15,
   longBreakEvery: 4,
-  /** 스터디 카페 캐릭터 성별 */
-  gender: 'boy',
-  /** 스터디 카페 그래픽 품질 (low | high) */
-  cafeGraphics: 'low',
 };
 
 const LIMITS = {
@@ -52,7 +45,6 @@ function normalizePhaseEndCue(src) {
 
 export function normalizeTimerSettings(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
-  const gender = src.gender === 'girl' || src.gender === 'boy' ? src.gender : 'boy';
   return {
     pomodoroOn: src.pomodoroOn === true,
     autoStart: src.autoStart === true,
@@ -61,9 +53,6 @@ export function normalizeTimerSettings(raw) {
     shortBreakMin: clampSetting('shortBreakMin', src.shortBreakMin),
     longBreakMin: clampSetting('longBreakMin', src.longBreakMin),
     longBreakEvery: clampSetting('longBreakEvery', src.longBreakEvery),
-    gender,
-    // 예전에 저장된 medium은 high로
-    cafeGraphics: src.cafeGraphics === 'high' || src.cafeGraphics === 'medium' ? 'high' : 'low',
   };
 }
 

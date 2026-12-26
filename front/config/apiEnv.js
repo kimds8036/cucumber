@@ -1,9 +1,3 @@
-/** Railway API — 브랜치와 무관, 빌드·실행 환경(APP_ENV / EAS 프로필)으로만 분기 */
-export const API_URLS = {
-  develop: 'https://cucumber-develop.up.railway.app',
-  production: 'https://cucumber-production.up.railway.app',
-};
-
 /**
  * @returns {'development' | 'production'}
  */
@@ -24,17 +18,14 @@ export function resolveAppEnv(env = process.env) {
   return 'development';
 }
 
-/**
- * @returns {string} 슬래시 없는 base URL
- */
+/** 새 백엔드 주소(EXPO_PUBLIC_API_URL). 빌드할 때 앱 안에 박힌다. */
 export function resolveApiBaseUrl(env = process.env) {
-  const explicit =
-    typeof env.EXPO_PUBLIC_API_URL === 'string'
-      ? env.EXPO_PUBLIC_API_URL.trim()
-      : '';
-  if (explicit) return explicit.replace(/\/+$/, '');
-
-  return resolveAppEnv(env) === 'production'
-    ? API_URLS.production
-    : API_URLS.develop;
+  const url = (env.EXPO_PUBLIC_API_URL || '').trim().replace(/\/+$/, '');
+  if (resolveAppEnv(env) !== 'production') return url || 'http://localhost:3000';
+  if (!url.startsWith('https://')) {
+    throw new Error(
+      'EXPO_PUBLIC_API_URL에 새 백엔드의 https 주소를 넣어야 스토어용으로 빌드할 수 있어요. (front/.env.example 참고)',
+    );
+  }
+  return url;
 }

@@ -3,7 +3,7 @@ import React, {
   useEffect,
   useCallback,
   useMemo,
-  useRef,messagechat
+  useRef,
 } from 'react';
 import {
   View,
@@ -16,7 +16,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  useWindowDimensions,
 } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import {
@@ -42,7 +41,8 @@ import {
   getEditTimetableKeyboardVerticalOffset,
 } from '../../src/screens/timetable/timetable.style';
 import { getMaxPeriodFromTimetableKeys } from '../../src/screens/timetable/periodUtils';
-import { saveTimetableLocalAndSync, TIMETABLE_SOURCE_MANUAL } from '../../utils/timetableSync';
+import { saveTimetable } from '../../utils/timetableStore';
+import { useContentWidth } from '../../hooks/useContentWidth';
 
 /** 빈 시간표일 때 격자에 보이는 최소 행 수 (1교시~여기까지) */
 const EDIT_TS_GRID_INITIAL_MIN = 10;
@@ -65,11 +65,10 @@ const getSubjectColorIndex = (subject) => {
   return Math.abs(hash) % TIMETABLE_SUBJECT_COLORS.length;
 };
 
-/** MyPage 등에서 넘긴 existingTimetable 수정·삭제; 빈 칸에서도 탭해 과목 입력 가능 */
+/** 시간표 탭에서 넘긴 existingTimetable 수정·삭제; 빈 칸에서도 탭해 과목 입력 가능 */
 const EditTimetable = ({ navigation, route }) => {
-  const { existingTimetable, onSave, timetableCacheKey, returnToMypage } =
-    route.params || {};
-  const { width } = useWindowDimensions();
+  const { existingTimetable } = route.params || {};
+  const width = useContentWidth();
   const insets = useSafeAreaInsets();
   const normalize = useMemo(() => getNormalize(width), [width]);
   const et = useMemo(
@@ -278,44 +277,17 @@ const EditTimetable = ({ navigation, route }) => {
       timetable,
     );
 
-    // 최초 등록(returnToMypage)이고 과목이 하나라도 있으면 저장 전 교시 시간 설정으로
-    const hasAnySubject = Object.values(timetableToSave || {}).some(
-      (v) => String(v ?? '').trim().length > 0,
-    );
-    if (returnToMypage && timetableCacheKey && hasAnySubject) {
-      navigation.navigate('PeriodTimeSetup', {
-        pendingTimetable: timetableToSave,
-        sourceTimetable: timetableToSave,
-        timetableCacheKey,
-        suggestedPeriodCount: getMaxPeriodFromTimetableKeys(timetableToSave, 7),
-      });
-      return;
-    }
-
     try {
-      if (onSave) {
-        onSave(timetableToSave);
-      }
-      if (timetableCacheKey) {
-        await saveTimetableLocalAndSync(timetableCacheKey, timetableToSave, {
-          source: TIMETABLE_SOURCE_MANUAL,
-        });
-      }
-      setTimetable(timetableToSave);
-    } catch (error) {
-      console.error('시간표 저장 실패:', error);
+      await saveTimetable({ timetable: timetableToSave });
+    } catch {
+      Alert.alert('저장 실패', '시간표를 저장하지 못했어요. 다시 시도해 주세요.');
+      return;
     }
 
     Alert.alert('저장 완료', '시간표가 저장되었습니다.', [
       {
         text: '확인',
-        onPress: () => {
-          if (returnToMypage) {
-            navigation.navigate('Main', { initialTab: 'mypage' });
-            return;
-          }
-          navigation.goBack();
-        },
+        onPress: () => navigation.goBack(),
       },
     ]);
   };

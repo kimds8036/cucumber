@@ -5,8 +5,6 @@ import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors } from '../../../styles/colors';
-import { GuideFocusTarget } from '../../../components/guide/GuideFocusTarget';
-import { GUIDE_FOCUS_TARGETS as T } from '../../../src/screens/UserGuide/guideFocusTargets';
 import { tdb, formatHMS, lightenHex } from './timerHelpers';
 
 export default function TimerTodoList({
@@ -29,11 +27,9 @@ export default function TimerTodoList({
   setTaskStatus,
   deleteSubject,
   deleteTask,
-  guideTarget = true,
 }) {
-  const Wrap = guideTarget ? GuideFocusTarget : View;
   return (
-    <Wrap name={T.TIMER_TODO_COLUMN} style={[styles.todoColumn, tdb('#FF2D55')]}>
+    <View style={[styles.todoColumn, tdb('#FF2D55')]}>
       <ScrollView
         style={[styles.todoList, tdb('#AC8E68')]}
         showsVerticalScrollIndicator={false}
@@ -185,6 +181,6 @@ export default function TimerTodoList({
           </View>
         )}
       </ScrollView>
-    </Wrap>
+    </View>
   );
 }

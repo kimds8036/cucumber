@@ -1,4 +1,7 @@
-# iOS 위젯 타깃 복구 체크리스트 (prebuild 없이)
+# iOS 위젯 타깃 복구 체크리스트
+
+> 2026년 10월에 한 번 진행한 기록입니다. `front/ios`를 새로 만들면 위젯 타깃이 다시 사라지므로 3~6단계를 같은 순서로 반복합니다.
+> youth-paper-lite에서는 급식 위젯(`MealWidget`)이 위젯 목록에 나오지 않는 것이 정상이고, Firebase가 없어 3단계의 "빌드 순환"은 생기지 않을 수 있습니다.
 
 ## 배경
 
@@ -125,9 +128,9 @@ YouthPaperWidgets 타깃 선택 후:
 - [ ] **[직접]** `YouthPaper` 스킴으로 실기기 빌드 (Metro는 켜 둔 상태)
 - [ ] **[AI]** 빌드 결과 `YouthPaper.app/PlugIns/YouthPaperWidgets.appex`가 있는지 확인
 - [ ] **[직접]** 홈 화면 길게 누르기 → + → 위젯 목록에 **청춘신문(YouthPaper)** 이 보이는지
-- [ ] **[직접]** 급식(small), 시간표(medium·large) 추가되는지
+- [ ] **[직접]** 시간표(medium·large) 추가되는지
 - [ ] **[직접]** 앱에서 시간표 저장 → 위젯 갱신되는지 (App Group 공유 데이터 확인)
-- [ ] **[직접]** 위젯 탭 → `youthpaper://school` 등으로 앱이 열리는지
+- [ ] **[직접]** 위젯 탭 → 앱의 시간표 탭이 열리는지
 - [ ] **[직접]** Archive(Release)에서도 서명 오류 없이 만들어지는지
 
 

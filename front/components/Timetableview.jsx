@@ -3,8 +3,6 @@ import {
   View,
   Text,
   TouchableOpacity,
-  useWindowDimensions,
-  Alert,
 } from 'react-native';
 import ViewShot from 'react-native-view-shot';
 import {
@@ -19,6 +17,7 @@ import { getNormalize } from '../styles/mypage.style';
 import { createTimetableViewStyles } from '../src/screens/timetable/timetable.style';
 import { getMaxPeriodFromTimetableKeys } from '../src/screens/timetable/periodUtils';
 import TimetableSubjectCellText from './TimetableSubjectCellText';
+import { useContentWidth } from '../hooks/useContentWidth';
 
 const DAYS = ['월', '화', '수', '목', '금'];
 const normalizeSubject = (value) =>
@@ -38,12 +37,11 @@ const getSubjectColorIndex = (subject) => {
 
 const TimetableView = ({
   timetable,
-  timetableCacheKey,
   onNavigateToEdit,
   onPeriodSettingsPress,
   colorSeed = 0,
 }) => {
-  const { width } = useWindowDimensions();
+  const width = useContentWidth();
   const normalize = useMemo(() => getNormalize(width), [width]);
   const styles = useMemo(
     () =>
@@ -104,18 +102,6 @@ const TimetableView = ({
       TIMETABLE_SUBJECT_COLORS[getSubjectColorIndex(key)]
     );
   };
-
-  const handleNavigateToCellEdit = useCallback(() => {
-    if (!timetableCacheKey) {
-      Alert.alert('알림', '시간표 수정 화면을 열 수 없습니다.');
-      return;
-    }
-    if (typeof onNavigateToEdit !== 'function') {
-      Alert.alert('알림', '시간표 수정 화면을 열 수 없습니다.');
-      return;
-    }
-    onNavigateToEdit();
-  }, [timetable, timetableCacheKey, onNavigateToEdit]);
 
   const handleSaveAsImage = useCallback(async () => {
     if (!captureTimetableRef.current) return;
@@ -196,7 +182,7 @@ const TimetableView = ({
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.refreshButton}
-                  onPress={handleNavigateToCellEdit}
+                  onPress={onNavigateToEdit}
                   activeOpacity={0.7}
                 >
                   <Feather

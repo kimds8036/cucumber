@@ -17,7 +17,6 @@ import {
   Dimensions,
   Keyboard,
   TouchableWithoutFeedback,
-  useWindowDimensions,
   Animated as RNAnimated,
   Easing,
 } from 'react-native';
@@ -36,6 +35,7 @@ import {
 } from './timer/timerHelpers';
 import Skeleton from '../../components/common/Skeleton';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
+import { useContentWidth } from '../../hooks/useContentWidth';
 
 // ── 공통 상수/유틸 ───────────────────────────────────────────
 const SUBJECT_COLORS = [
@@ -92,7 +92,7 @@ function TimerFadeModal({ onRequestClose, children }) {
 }
 
 function useTimerModalStyles() {
-  const { width } = useWindowDimensions();
+  const width = useContentWidth();
   const normalize = useMemo(() => getNormalize(width), [width]);
   const m = useMemo(() => createTimerModalsStyles(normalize), [normalize]);
   return { m, normalize };
