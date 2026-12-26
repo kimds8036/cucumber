@@ -5,10 +5,10 @@ import { colors } from '../../../styles/colors';
 
 /** 시간(h) 이상이면 해당 색. 1분 미만은 기록 없음(흰색) */
 export const GRASS_LEVELS = [
-  { minHours: 12, label: '12+', color: colors.primaryDark },
-  { minHours: 10, label: '10+', color: colors.primaryMid },
-  { minHours: 7, label: '7+', color: colors.primary },
-  { minHours: 4, label: '4+', color: colors.primaryLight5 },
+  { minHours: 12, label: '12+', color: colors.primaryMid },
+  { minHours: 10, label: '10+', color: '#5FAE7B' },
+  { minHours: 7, label: '7+', color: '#8CC9A1' },
+  { minHours: 4, label: '4+', color: '#B9DFC5' },
   { minHours: 0, label: '0+', color: colors.primaryLight3 },
 ];
 

@@ -3,29 +3,29 @@
 
 export const colors = {
   // 브랜드
-  primaryDark: '#6F9163',
-  primaryMid: '#8BB67C',
-  primary: '#A6DA95',
-  primaryLight6: '#C1E5B5',
-  primaryLight5: '#D3EDCA',
-  primaryLight4: '#E4F4DF',
-  primaryLight3: '#EDF8EA',
-  primaryLight2: '#F6FBF4',
-  primaryLight1: '#FBFDFA',
+  primaryDark: '#1F6B3B',
+  primaryMid: '#3F9A5F',
+  primary: '#26834A',
+  primaryLight6: '#A9D3B6',
+  primaryLight5: '#C5E3CE',
+  primaryLight4: '#DDEFE2',
+  primaryLight3: '#EAF5ED',
+  primaryLight2: '#F3F9F4',
+  primaryLight1: '#FAFCFA',
 
   // 무채색
   white: '#FFFFFF',
-  text: '#000000',
-  textLight0: '#F8F8F8',
-  textLight05: '#F1F1F1',
-  textLight1: '#E3E3E3',
-  textLight2: '#C6C6C6',
-  textLight3: '#AAAAAA',
-  textLight4: '#8E8E8E',
-  textLight5: '#717171',
-  textLight6: '#555555',
-  textLight7: '#393939',
-  textLight8: '#1C1C1C',
+  text: '#1D231F',
+  textLight0: '#F5F7F4',
+  textLight05: '#F0F3EE',
+  textLight1: '#E6EAE3',
+  textLight2: '#C7CDC4',
+  textLight3: '#9CA49A',
+  textLight4: '#6C746A',
+  textLight5: '#5E665C',
+  textLight6: '#4B524A',
+  textLight7: '#343A34',
+  textLight8: '#1D231F',
 
   /** 대댓글 well · 구분 · 화살표 (무채) */
   replyWell: '#F7F7F7',
@@ -33,9 +33,9 @@ export const colors = {
   replyArrow: '#B5B5B5',
 
   // 상태 컬러
-  alertDark: '#D58585',
-  alert: '#FF9F9F',
-  alertLight: '#FFF0F0',
+  alertDark: '#A83B2B',
+  alert: '#C94F3D',
+  alertLight: '#FCEFEC',
   scrapDark: '#A46E17',
   scrap: '#F5A623',
   subcolor: '#AAD7FF',
@@ -107,28 +107,19 @@ export function timetableSubjectCellStyle(hex) {
   return { backgroundColor: hexToRgba(hex, 0.5) };
 }
 
-export const PROFILE_COLORS = {
-  1: '#a6da95',
-  2: '#89b4fa',
-  3: '#f38ba8',
-  4: '#fab387',
-  5: '#a9e3cb',
-  6: '#cba6f7',
-};
-
 // 폰트 테마 관리
 export const fonts = {
-  regular: 'Baloo2-Regular',
-  bold: 'Baloo2-Bold',
+  regular: 'SUIT-Medium',
+  bold: 'SUIT-Bold',
 };
 
 // 폰트 사이즈 (normalize 함수와 함께 사용)
 export const fontSizes = {
   xs: 6,
-  sm: 8,
-  md: 10,
-  lg: 12,
-  xl: 14,
+  sm: 10,
+  md: 11,
+  lg: 13,
+  xl: 15,
   xxl: 16,
   title: 18,
   heading: 20,

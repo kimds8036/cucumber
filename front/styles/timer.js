@@ -34,32 +34,15 @@ const DEBUG_OUTLINE_COLORS = [
   '#FF2D55',
 ];
 
-/** 타이머 카드 오른쪽 메뉴(timerMenu*)에만 윤곽선 — 테스트 끝나면 false */
-const DEBUG_TIMER_MENU_OUTLINE = __DEV__ && false;
-
-/** 타이머 시간 카드(TimerCard.jsx) 전체에만 윤곽선 — 테스트 끝나면 false */
-export const DEBUG_TIMER_CARD_OUTLINE = __DEV__ && false;
-const TIMER_CARD_KEY =
-  /^(timerCard|timerMainCol|timerBlock|timerTime|timerBtn|dateBar|pomo|timerMenu)/;
-
-const shouldOutlineKey = (key) =>
-  DEBUG_TIMER_OUTLINE ||
-  (DEBUG_TIMER_MENU_OUTLINE && key.startsWith('timerMenu')) ||
-  (DEBUG_TIMER_CARD_OUTLINE && TIMER_CARD_KEY.test(key));
-
 const withDebugOutline = (styleMap) => {
-  if (
-    !DEBUG_TIMER_OUTLINE &&
-    !DEBUG_TIMER_MENU_OUTLINE &&
-    !DEBUG_TIMER_CARD_OUTLINE
-  ) {
+  if (!DEBUG_TIMER_OUTLINE) {
     return styleMap;
   }
   const result = {};
   Object.keys(styleMap).forEach((key, i) => {
     const value = styleMap[key];
     result[key] =
-      value && typeof value === 'object' && shouldOutlineKey(key)
+      value && typeof value === 'object'
         ? {
             ...value,
             borderWidth: 1,
@@ -86,38 +69,6 @@ export const createTimerStyles = (width, normalize) => {
         paddingTop: normalize(8),
         paddingBottom: normalize(24),
         gap: normalize(16),
-      },
-      dateBar: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        gap: normalize(6),
-      },
-      dateBarLeft: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: normalize(8),
-      },
-      dateBarText: {
-        fontSize: normalize(fontSizes.xxl),
-        fontFamily: fonts.bold,
-        color: colors.text,
-        minWidth: normalize(100),
-        textAlign: 'center',
-      },
-      /** 시간 영역 오른쪽 위 아이콘 (사진 저장·종료 알림 모드·설정) */
-      timerCardIconRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: normalize(10),
-      },
-      timerCardIconBtn: {
-        padding: normalize(2),
-      },
-      dateBarRight: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: normalize(4),
       },
       // 친구 스토리 스타일
       friendStoryRow: {
@@ -210,183 +161,145 @@ export const createTimerStyles = (width, normalize) => {
         maxWidth: normalize(50),
       },
 
-      // 타이머 상자 — 학교탭 급식 `mealSectionCard`와 동일 톤(배경·radius·shadow.md)
       timerCard: {
-        backgroundColor: colors.white,
-        borderRadius: normalize(16),
-        paddingHorizontal: normalize(6),
-        paddingVertical: normalize(6),
-        marginBottom: normalize(10),
-        borderWidth: 1,
-        borderColor: colors.textLight1,
+        backgroundColor: colors.textLight0,
+        borderRadius: normalize(24),
+        padding: normalize(16),
+      },
+      timerCardTop: {
         flexDirection: 'row',
-        alignItems: 'stretch',
+        alignItems: 'center',
+        justifyContent: 'space-between',
       },
-      /** 카드 왼쪽 시간 영역 (왼쪽:오른쪽 = 7:3) */
-      timerMainCol: {
-        flex: 7,
-        minWidth: 0,
+      timerCardIconRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: normalize(18),
       },
-      timerCardDivider: {
-        width: 1,
+      modeToggle: {
+        flexDirection: 'row',
+        padding: normalize(3),
+        borderRadius: 999,
         backgroundColor: colors.textLight1,
-        marginHorizontal: normalize(6),
-        marginVertical: normalize(6),
       },
-      /** 카드 오른쪽 메뉴 영역 */
-      timerMenuCol: {
-        flex: 3,
-        minWidth: 0,
-        justifyContent: 'space-around',
+      modeToggleLive: {
+        backgroundColor: 'rgba(0,0,0,0.14)',
       },
-      timerMenuItem: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: normalize(4),
+      modeOption: {
+        paddingHorizontal: normalize(12),
+        paddingVertical: normalize(6),
+        borderRadius: 999,
       },
-      timerMenuIconBox: {
-        width: normalize(24),
-        alignItems: 'center',
-        justifyContent: 'center',
+      modeOptionOn: {
+        backgroundColor: colors.white,
       },
-      timerMenuTextCol: {
-        flex: 1,
-        minWidth: 0,
+      modeOptionOnLive: {
+        backgroundColor: 'rgba(255,255,255,0.22)',
       },
-      timerMenuLabel: {
-        fontSize: normalize(fontSizes.md),
+      modeText: {
+        fontSize: normalize(fontSizes.lg),
         fontFamily: fonts.regular,
-        color: colors.textLight4,
+        color: colors.textLight5,
       },
-      timerMenuValue: {
-        fontSize: normalize(fontSizes.xl),
+      modeTextOn: {
         fontFamily: fonts.bold,
         color: colors.text,
       },
-      timerMenuValueDisabled: {
-        color: colors.textLight3,
-      },
-      timerMenuProgressTrack: {
-        height: normalize(4),
-        borderRadius: normalize(2),
-        backgroundColor: colors.textLight1,
-        overflow: 'hidden',
-      },
-      timerMenuProgressFill: {
-        height: '100%',
-        borderRadius: normalize(2),
-        backgroundColor: colors.primary,
-      },
-      // 타이머 블록 (시·분·초) — 카드 안 정렬
-      timerBlock: {
-        alignItems: 'center',
-        paddingVertical: normalize(10),
-        paddingHorizontal: normalize(6),
+      /** 재는 중 — 색이 찬 판 위의 글씨 */
+      timerTextLive: {
+        color: colors.white,
       },
       timerTime: {
-        fontSize: normalize(fontSizes.heading + 15),
+        marginVertical: normalize(14),
+        fontSize: normalize(56),
+        lineHeight: normalize(64),
         fontFamily: fonts.bold,
-        color: colors.primary,
-        letterSpacing: 2,
-        marginBottom: normalize(8),
+        fontVariant: ['tabular-nums'],
+        letterSpacing: -1,
+        textAlign: 'center',
+        color: colors.text,
       },
-      timerHint: {
-        fontSize: normalize(fontSizes.xl),
-        fontFamily: fonts.regular,
-        color: colors.textLight4,
-        marginBottom: normalize(16),
+      timerBtnRow: {
+        flexDirection: 'row',
+        gap: normalize(8),
       },
       timerBtn: {
+        flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: normalize(8),
-        paddingVertical: normalize(6),
-        paddingHorizontal: normalize(20),
-        borderRadius: normalize(24),
-        backgroundColor: colors.primary,
-      },
-      timerBtnPause: {
-        backgroundColor: colors.textLight1,
+        gap: normalize(6),
+        height: normalize(48),
+        borderRadius: normalize(14),
       },
       timerBtnText: {
         fontSize: normalize(fontSizes.xxl),
         fontFamily: fonts.bold,
         color: colors.white,
       },
-      timerBtnTextPause: {
+      timerStats: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingHorizontal: normalize(4),
+        paddingVertical: normalize(14),
+      },
+      timerStat: {
+        fontSize: normalize(fontSizes.lg),
+        fontFamily: fonts.regular,
+        color: colors.textLight5,
+      },
+      timerStatValue: {
+        fontFamily: fonts.bold,
         color: colors.text,
       },
       /** 뽀모도로 ON — 시간 카드 안 */
       pomoPhaseRow: {
-        alignSelf: 'stretch',
-        alignItems: 'center',
         flexDirection: 'row',
+        alignItems: 'center',
         justifyContent: 'center',
+        gap: normalize(8),
+        marginTop: normalize(14),
+        marginBottom: normalize(-8),
       },
-      pomoPhaseChip: {
-        paddingHorizontal: normalize(10),
-        paddingVertical: normalize(2),
-        borderRadius: normalize(999),
-      },
-      pomoPhaseChipText: {
-        fontSize: normalize(fontSizes.lg),
+      pomoPhaseText: {
+        fontSize: normalize(fontSizes.xl),
         fontFamily: fonts.bold,
-        color: colors.primaryDark,
-      },
-      pomoPhaseChipBreak: {
-      },
-      pomoPhaseChipTextBreak: {
-        color: colors.alertDark,
-      },
-      timerTimePomo: {
-        marginBottom: 0,
-      },
-      timerTimeBreak: {
-        color: colors.alert,
-      },
-      timerBtnBreak: {
-        backgroundColor: colors.alert,
-      },
-      pomoProgressFillBreak: {
-        backgroundColor: colors.alert,
-      },
-      pomoCycleDotActiveBreak: {
-        backgroundColor: colors.alertDark,
       },
       pomoCycleDots: {
         flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
         gap: normalize(4),
       },
       pomoCycleDot: {
-        width: normalize(8),
-        height: normalize(8),
-        borderRadius: normalize(4),
-        backgroundColor: colors.primaryLight5,
+        width: normalize(6),
+        height: normalize(6),
+        borderRadius: normalize(3),
       },
-      pomoCycleDotBreak: {
-        backgroundColor: colors.alertLight,
-      },
-      pomoCycleDotActive: {
-        backgroundColor: colors.primaryDark,
-      },
-      pomoCycleDotCurrent: {
-        width: normalize(22),
+      pomoCycleDotLeft: {
+        opacity: 0.3,
       },
       pomoProgressTrack: {
-        alignSelf: 'stretch',
         height: normalize(4),
+        marginBottom: normalize(16),
         borderRadius: normalize(2),
         backgroundColor: colors.textLight1,
         overflow: 'hidden',
-        marginBottom: normalize(6),
+      },
+      pomoProgressTrackLive: {
+        backgroundColor: 'rgba(255,255,255,0.3)',
       },
       pomoProgressFill: {
         height: '100%',
-        borderRadius: normalize(2),
-        backgroundColor: colors.primary,
+      },
+      pomoSkipBtn: {
+        width: normalize(48),
+        height: normalize(48),
+        borderRadius: normalize(14),
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.textLight1,
+      },
+      pomoSkipBtnLive: {
+        backgroundColor: 'rgba(255,255,255,0.18)',
       },
       phaseEndBackdrop: {
         flex: 1,
@@ -435,9 +348,9 @@ export const createTimerStyles = (width, normalize) => {
         alignSelf: 'stretch',
         marginTop: normalize(22),
         paddingVertical: normalize(14),
-        borderRadius: normalize(16),
+        borderRadius: normalize(14),
         alignItems: 'center',
-        backgroundColor: colors.primaryDark,
+        backgroundColor: colors.primary,
       },
       phaseEndBtnBreak: {
         backgroundColor: colors.alert,
@@ -446,26 +359,6 @@ export const createTimerStyles = (width, normalize) => {
         fontSize: normalize(fontSizes.title),
         fontFamily: fonts.bold,
         color: colors.white,
-      },
-      pomoBtnRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: normalize(12),
-      },
-      pomoSubBtn: {
-        width: normalize(32),
-        height: normalize(32),
-        borderRadius: normalize(16),
-        borderWidth: 1,
-        borderColor: colors.textLight1,
-        alignItems: 'center',
-        justifyContent: 'center',
-      },
-      pomoTodayText: {
-        marginTop: normalize(8),
-        fontSize: normalize(fontSizes.md),
-        fontFamily: fonts.regular,
-        color: colors.textLight4,
       },
 
       // 구분선
@@ -485,21 +378,20 @@ export const createTimerStyles = (width, normalize) => {
       plannerTab: {
         flex: 1,
         alignItems: 'center',
-        justifyContent: 'center',
-        paddingVertical: normalize(2),
+        paddingVertical: normalize(10),
       },
       plannerTabText: {
-        fontSize: normalize(fontSizes.lg),
+        fontSize: normalize(14),
         fontFamily: fonts.bold,
-        color: colors.textLight3,
+        color: colors.textLight4,
       },
       plannerTabTextActive: {
         color: colors.text,
       },
       plannerTabIndicator: {
         position: 'absolute',
-        left: 0,
-        right: 0,
+        left: normalize(8),
+        right: normalize(8),
         bottom: -1,
         height: 2,
         backgroundColor: colors.text,
@@ -511,16 +403,14 @@ export const createTimerStyles = (width, normalize) => {
       weeklyDayRow: {
         flexDirection: 'row',
         paddingVertical: normalize(10),
-        paddingHorizontal: normalize(8),
-        marginBottom: normalize(8),
-        borderWidth: 1,
-        borderColor: colors.textLight1,
-        borderRadius: normalize(12),
-        backgroundColor: colors.white,
+        paddingHorizontal: normalize(4),
+        borderBottomWidth: 1,
+        borderBottomColor: colors.textLight05,
       },
       weeklyDayRowToday: {
-        borderColor: colors.primary,
-        backgroundColor: colors.primaryLight1,
+        borderRadius: normalize(12),
+        borderBottomColor: 'transparent',
+        backgroundColor: colors.primaryLight3,
       },
       weeklyDayLabelCol: {
         width: normalize(36),
@@ -754,6 +644,8 @@ export const createTimerStyles = (width, normalize) => {
       grassDayCell: {
         flex: 1,
         height: normalize(48),
+        margin: 1,
+        borderRadius: normalize(8),
         alignItems: 'center',
         justifyContent: 'flex-start',
         paddingTop: normalize(4),
@@ -890,9 +782,7 @@ export const createTimerStyles = (width, normalize) => {
         alignSelf: 'stretch',
       },
       todoHeader: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-start',
+        marginTop: normalize(12),
         marginBottom: normalize(10),
       },
       todoHeaderButtons: {
@@ -904,41 +794,32 @@ export const createTimerStyles = (width, normalize) => {
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
-        alignSelf: 'flex-start',
         width: '100%',
-        paddingVertical: normalize(4),
-        borderRadius: normalize(20),
-        borderWidth: 1,
-        borderStyle: 'dashed',
-        borderColor: colors.textLight3,
-        backgroundColor: colors.white,
+        paddingVertical: normalize(12),
+        borderRadius: normalize(14),
+        backgroundColor: colors.textLight0,
         gap: normalize(4),
       },
       todoAddBtnText: {
-        fontSize: normalize(fontSizes.lg),
-        fontFamily: fonts.regular,
-        color: colors.textLight4,
-        textAlign: 'center',
+        fontSize: normalize(14),
+        fontFamily: fonts.bold,
+        color: colors.textLight5,
       },
       todoList: {
         flex: 1,
       },
       subjectAccordionWrap: {
-        overflow: 'hidden',
-        borderRadius: normalize(12),
+        borderBottomWidth: 1,
+        borderBottomColor: colors.textLight05,
       },
       subjectBlock: {
-        marginBottom: normalize(8),
-        borderRadius: normalize(14),
-        overflow: 'hidden',
-        borderWidth: 0.5,
-        borderColor: colors.textLight1,
+        paddingVertical: normalize(4),
       },
       subjectRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        paddingVertical: normalize(10),
-        paddingHorizontal: normalize(12),
+        gap: normalize(12),
+        paddingVertical: normalize(8),
       },
       subjectColorBar: {
         width: normalize(4),
@@ -951,13 +832,14 @@ export const createTimerStyles = (width, normalize) => {
         flex: 1,
       },
       subjectName: {
-        fontSize: normalize(fontSizes.xl),
+        fontSize: normalize(fontSizes.xxl),
         fontFamily: fonts.bold,
         color: colors.text,
       },
       subjectTime: {
         fontSize: normalize(fontSizes.lg),
         fontFamily: fonts.regular,
+        fontVariant: ['tabular-nums'],
         color: colors.textLight4,
         marginTop: normalize(2),
       },
@@ -991,24 +873,20 @@ export const createTimerStyles = (width, normalize) => {
         color: colors.white,
       },
       subjectTasksArea: {
-        backgroundColor: colors.white,
-        paddingVertical: normalize(6),
-        borderTopWidth: 0.5,
-        borderTopColor: colors.textLight1,
+        paddingLeft: normalize(48),
+        paddingBottom: normalize(6),
       },
       taskRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        paddingLeft: normalize(12),
         paddingVertical: normalize(6),
-        marginBottom: normalize(4),
         gap: normalize(8),
       },
       taskCheckbox: {
-        width: normalize(18),
-        height: normalize(18),
-        borderRadius: normalize(4),
-        borderWidth: 2,
+        width: normalize(20),
+        height: normalize(20),
+        borderRadius: normalize(6),
+        borderWidth: 1.5,
         borderColor: colors.textLight2,
         justifyContent: 'center',
         alignItems: 'center',
@@ -1029,10 +907,9 @@ export const createTimerStyles = (width, normalize) => {
       },
       todoAddUnderSubject: {
         paddingVertical: normalize(6),
-        paddingLeft: normalize(18),
       },
       todoAddUnderSubjectText: {
-        fontSize: normalize(fontSizes.xl),
+        fontSize: normalize(14),
         fontFamily: fonts.regular,
         color: colors.textLight4,
       },
@@ -1084,10 +961,6 @@ export const createTimerStyles = (width, normalize) => {
         lineHeight: normalize(14),
       },
       timetableContainer: {
-        borderWidth: 1,
-        borderColor: colors.textLight1,
-        borderRadius: normalize(12),
-        overflow: 'hidden',
         backgroundColor: colors.white,
         paddingVertical: normalize(4),
       },
@@ -1507,13 +1380,6 @@ export const createTimerStyles = (width, normalize) => {
       plannerTaskContentDone: {
         color: colors.textLight4,
         textDecorationLine: 'line-through',
-      },
-      /** @timer.jsx */
-      dateBarNavBtn: {
-        padding: normalize(4),
-      },
-      dateBarDateTouch: {
-        minWidth: normalize(100),
       },
       plannerCaptureOffscreen: {
         position: 'absolute',
@@ -2316,12 +2182,10 @@ export const createTimerSettingsStyles = (width, normalize) =>
       color: colors.textLight4,
     },
     card: {
-      borderWidth: 1,
-      borderColor: colors.textLight1,
-      borderRadius: normalize(16),
-      paddingHorizontal: normalize(14),
+      borderRadius: normalize(20),
+      paddingHorizontal: normalize(16),
       marginTop: normalize(8),
-      backgroundColor: colors.white,
+      backgroundColor: colors.textLight0,
     },
     row: {
       flexDirection: 'row',
@@ -2331,7 +2195,7 @@ export const createTimerSettingsStyles = (width, normalize) =>
     },
     rowBorder: {
       borderTopWidth: 1,
-      borderTopColor: colors.textLight05,
+      borderTopColor: colors.textLight1,
     },
     rowTextCol: {
       flex: 1,
@@ -2348,7 +2212,7 @@ export const createTimerSettingsStyles = (width, normalize) =>
     },
     rowDesc: {
       marginTop: normalize(2),
-      fontSize: normalize(fontSizes.md),
+      fontSize: normalize(fontSizes.lg),
       fontFamily: fonts.regular,
       color: colors.textLight4,
     },
@@ -2358,11 +2222,10 @@ export const createTimerSettingsStyles = (width, normalize) =>
       gap: normalize(10),
     },
     stepperBtn: {
-      width: normalize(28),
-      height: normalize(28),
-      borderRadius: normalize(14),
-      borderWidth: 1,
-      borderColor: colors.textLight1,
+      width: normalize(32),
+      height: normalize(32),
+      borderRadius: normalize(16),
+      backgroundColor: colors.white,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -2387,17 +2250,14 @@ export const createTimerSettingsStyles = (width, normalize) =>
     },
     cueChip: {
       flex: 1,
-      height: normalize(32),
-      borderRadius: normalize(10),
-      borderWidth: 1,
-      borderColor: colors.textLight1,
+      height: normalize(38),
+      borderRadius: normalize(12),
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: colors.white,
     },
     cueChipActive: {
-      borderColor: colors.primary,
-      backgroundColor: colors.primaryLight1,
+      backgroundColor: colors.primary,
     },
     cueChipText: {
       fontSize: normalize(fontSizes.lg),
@@ -2406,7 +2266,7 @@ export const createTimerSettingsStyles = (width, normalize) =>
     },
     cueChipTextActive: {
       fontFamily: fonts.bold,
-      color: colors.text,
+      color: colors.white,
     },
     footNote: {
       fontSize: normalize(fontSizes.md),

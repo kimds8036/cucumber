@@ -14,7 +14,7 @@ import MainHeader from '../frame/mainHeader';
 
 export default function TimetableHome({ navigation }) {
   const width = useContentWidth();
-  const styles = useMemo(() => createStyles(getNormalize(width)), [width]);
+  const styles = useMemo(() => createStyles(getNormalize(width), width), [width]);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -120,32 +120,34 @@ export default function TimetableHome({ navigation }) {
   );
 }
 
-const createStyles = (normalize) =>
+const createStyles = (normalize, width) =>
   StyleSheet.create({
     content: { paddingBottom: normalize(24) },
-    body: { paddingHorizontal: normalize(16) },
+    body: { paddingHorizontal: width * 0.04 },
     schoolRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: normalize(8),
-      marginBottom: normalize(12),
+      gap: normalize(16),
+      marginBottom: normalize(16),
     },
     school: {
       flexGrow: 1,
       fontFamily: fonts.bold,
-      fontSize: normalize(15),
+      fontSize: normalize(16),
       color: colors.text,
     },
     chip: {
-      paddingHorizontal: normalize(12),
-      paddingVertical: normalize(8),
-      borderRadius: 999,
-      backgroundColor: colors.primaryLight4,
+      paddingVertical: normalize(4),
     },
-    chipText: { fontSize: normalize(13), color: colors.textLight7 },
+    chipText: {
+      fontFamily: fonts.bold,
+      fontSize: normalize(13),
+      color: colors.primary,
+    },
     hint: {
       marginTop: normalize(12),
+      fontFamily: fonts.regular,
       fontSize: normalize(12),
       lineHeight: normalize(18),
       color: colors.textLight5,
@@ -157,16 +159,21 @@ const createStyles = (normalize) =>
     },
     emptyText: {
       textAlign: 'center',
+      fontFamily: fonts.regular,
       fontSize: normalize(14),
       lineHeight: normalize(22),
       color: colors.textLight6,
     },
     primary: {
-      paddingHorizontal: normalize(28),
-      paddingVertical: normalize(13),
-      borderRadius: normalize(12),
+      paddingHorizontal: normalize(32),
+      paddingVertical: normalize(14),
+      borderRadius: normalize(14),
       backgroundColor: colors.primary,
     },
-    primaryText: { fontFamily: fonts.bold, fontSize: normalize(15), color: colors.text },
+    primaryText: {
+      fontFamily: fonts.bold,
+      fontSize: normalize(15),
+      color: colors.white,
+    },
     secondary: { padding: normalize(10) },
   });

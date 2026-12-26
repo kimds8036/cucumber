@@ -371,35 +371,37 @@ const styles = StyleSheet.create({
   },
 });
 
-/**
- * 마이페이지 `TimetableView` 등 — `getNormalize(width)`로 만든 normalize 전달
- * @param {{ dividerColor?: string }} [options] — 격자·외곽 구분선 색 (기본 `textLight10`)
- */
-export function createTimetableViewStyles(normalize, options = {}) {
-  const dividerColor = options.dividerColor ?? colors.textLight1;
+/** `TimetableView` — `getNormalize(width)`로 만든 normalize 전달 */
+export function createTimetableViewStyles(normalize) {
   return StyleSheet.create({
     wrapper: {
-      marginTop: normalize(16),
+      marginTop: normalize(4),
     },
-    refreshButton: {
+    actions: {
+      flexDirection: 'row',
+      gap: normalize(8),
+      marginTop: normalize(12),
+    },
+    action: {
+      flex: 1,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.white,
-      paddingHorizontal: normalize(8),
-      paddingVertical: normalize(4),
-      borderRadius: normalize(20),
+      gap: normalize(6),
+      height: normalize(42),
+      borderRadius: normalize(12),
+      backgroundColor: colors.textLight0,
     },
-    footerResetLabel: {
+    actionText: {
       fontFamily: fonts.bold,
-      fontSize: fontSizes.lg,
-      color: colors.textLight5,
+      fontSize: normalize(13),
+      color: colors.textLight6,
+    },
+    dayTextToday: {
+      color: colors.primary,
     },
     timetableContainer: {
-      borderRadius: normalize(8),
-      overflow: 'hidden',
-      borderWidth: 1,
-      borderColor: dividerColor,
+      width: '100%',
     },
     /** 이미지 저장용: 요일~교시 격자만 (푸터 제외) */
     timetableViewShot: {
@@ -407,98 +409,69 @@ export function createTimetableViewStyles(normalize, options = {}) {
     },
     daysRow: {
       flexDirection: 'row',
-      backgroundColor: colors.textLight05,
+      gap: normalize(4),
+      marginBottom: normalize(4),
     },
     periodHeaderCell: {
       width: normalize(20),
-      height: normalize(20),
-      backgroundColor: colors.textLight05,
     },
     dayCell: {
       flex: 1,
-      height: normalize(20),
+      height: normalize(26),
       justifyContent: 'center',
       alignItems: 'center',
-      borderLeftWidth: 1,
-      borderLeftColor: dividerColor,
     },
     dayText: {
-      fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
-      color: colors.textLight4,
+      fontFamily: fonts.bold,
+      fontSize: normalize(13),
+      color: colors.textLight5,
     },
     row: {
       flexDirection: 'row',
-      borderTopWidth: 1,
-      borderTopColor: dividerColor,
+      gap: normalize(4),
+      marginBottom: normalize(4),
     },
     lunchRow: {
-      borderTopWidth: 1,
-      borderTopColor: dividerColor,
-      backgroundColor: colors.textLight05,
-      paddingVertical: normalize(2),
       alignItems: 'center',
-      justifyContent: 'center',
+      paddingTop: normalize(2),
+      paddingBottom: normalize(6),
     },
     lunchText: {
       fontFamily: fonts.regular,
-      fontSize: fontSizes.sm,
+      fontSize: normalize(11),
       color: colors.textLight4,
     },
     periodCell: {
       width: normalize(20),
-      height: normalize(40),
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: colors.textLight05,
     },
     periodText: {
       fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
+      fontSize: normalize(12),
       color: colors.textLight4,
-    },
-    mergedFooterRow: {
-      flexDirection: 'row',
-      borderTopWidth: 1,
-      borderTopColor: dividerColor,
-    },
-    mergedFooterFullCell: {
-      flex: 1,
-      flexDirection: 'row',
-      alignItems: 'center',
-      minHeight: normalize(35),
-      backgroundColor: colors.white,
-    },
-    mergedFooterActionRow: {
-      flex: 1,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'flex-end',
-      gap: normalize(8),
-      paddingHorizontal: normalize(8),
     },
     classCell: {
       flex: 1,
-      height: normalize(40),
+      height: normalize(46),
       justifyContent: 'center',
       alignItems: 'center',
-      borderLeftWidth: 1,
-      borderLeftColor: dividerColor,
-      backgroundColor: colors.white,
-      padding: normalize(2),
+      borderRadius: normalize(8),
+      backgroundColor: colors.textLight0,
+      padding: normalize(3),
     },
     classCellFilled: {
       backgroundColor: colors.primaryLight4,
     },
     classCellText: {
       fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
+      fontSize: normalize(12),
+      lineHeight: normalize(15),
       color: colors.textLight2,
       textAlign: 'center',
     },
     classCellTextFilled: {
-      fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
+      fontFamily: fonts.bold,
       color: colors.text,
     },
     saveSuccessModalOverlay: {
@@ -986,10 +959,7 @@ export function createEditTimetableScreenStyles(normalize, width) {
       width: '100%',
     },
     editTsTimetableContainer: {
-      borderRadius: normalize(8),
-      overflow: 'hidden',
-      borderWidth: 1,
-      borderColor: colors.textLight1,
+      width: '100%',
     },
     editTsGrid: {
       backgroundColor: colors.white,
@@ -997,98 +967,83 @@ export function createEditTimetableScreenStyles(normalize, width) {
     /** 교시 추가 푸터(+ 행) — EditTimetable 전용 키 */
     editTsAddPeriodFooterRow: {
       flexDirection: 'row',
-      borderTopWidth: 1,
-      borderTopColor: colors.textLight1,
     },
     editTsAddPeriodFooterCell: {
       flex: 1,
-      flexDirection: 'row',
-      alignItems: 'center',
-      minHeight: normalize(35),
-      backgroundColor: colors.white,
+      borderRadius: normalize(12),
+      backgroundColor: colors.textLight0,
     },
     editTsAddPeriodFooterActions: {
-      flex: 1,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: normalize(8),
-      paddingHorizontal: normalize(8),
     },
     editTsAddPeriodFooterIconBtn: {
-      flexDirection: 'row',
+      flex: 1,
+      height: normalize(42),
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.white,
-      paddingHorizontal: normalize(8),
-      paddingVertical: normalize(4),
-      borderRadius: normalize(20),
     },
     editTsDaysRow: {
       flexDirection: 'row',
-      backgroundColor: colors.textLight05,
+      gap: normalize(4),
+      marginBottom: normalize(4),
     },
     editTsPeriodHeaderCell: {
       width: normalize(20),
-      height: normalize(20),
-      backgroundColor: colors.textLight05,
     },
     editTsDayCell: {
       flex: 1,
-      height: normalize(20),
+      height: normalize(26),
       justifyContent: 'center',
       alignItems: 'center',
-      borderLeftWidth: 1,
-      borderLeftColor: colors.textLight1,
     },
     editTsDayText: {
-      fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
-      color: colors.textLight4,
+      fontFamily: fonts.bold,
+      fontSize: normalize(13),
+      color: colors.textLight5,
     },
     editTsRow: {
       flexDirection: 'row',
-      borderTopWidth: 1,
-      borderTopColor: colors.textLight1,
+      gap: normalize(4),
+      marginBottom: normalize(4),
     },
     editTsPeriodCell: {
       width: normalize(20),
-      height: normalize(40),
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: colors.textLight05,
     },
     editTsPeriodText: {
       fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
+      fontSize: normalize(12),
       color: colors.textLight4,
     },
     editTsClassCell: {
       flex: 1,
-      height: normalize(40),
+      height: normalize(46),
       justifyContent: 'center',
       alignItems: 'center',
-      borderLeftWidth: 1,
-      borderLeftColor: colors.textLight1,
-      backgroundColor: colors.white,
-      padding: normalize(2),
+      borderRadius: normalize(8),
+      backgroundColor: colors.textLight0,
+      padding: normalize(3),
     },
     editTsClassCellFilled: {
       backgroundColor: colors.primaryLight4,
     },
     editTsClassCellText: {
       fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
+      fontSize: normalize(12),
+      lineHeight: normalize(15),
       color: colors.textLight2,
       textAlign: 'center',
     },
     editTsClassCellTextFilled: {
-      fontFamily: fonts.regular,
-      fontSize: fontSizes.md,
+      fontFamily: fonts.bold,
       color: colors.text,
     },
     editTsClassCellSelected: {
-      backgroundColor: colors.textLight2,
+      borderWidth: 2,
+      borderColor: colors.primary,
     },
     editTsKeyboardRoot: {
       flex: 1,
@@ -1132,15 +1087,13 @@ export function createEditTimetableScreenStyles(normalize, width) {
       marginBottom: normalize(6),
     },
     editTsAccordionInput: {
-      borderWidth: 1,
-      borderColor: colors.textLight1,
-      borderRadius: normalize(10),
-      paddingHorizontal: normalize(12),
-      paddingVertical: normalize(10),
+      borderRadius: normalize(12),
+      paddingHorizontal: normalize(14),
+      paddingVertical: normalize(12),
       fontFamily: fonts.regular,
-      fontSize: fontSizes.xl,
+      fontSize: normalize(15),
       color: colors.text,
-      backgroundColor: colors.white,
+      backgroundColor: colors.textLight0,
       marginBottom: normalize(12),
     },
     editTsAccordionActions: {
@@ -1158,24 +1111,24 @@ export function createEditTimetableScreenStyles(normalize, width) {
       backgroundColor: colors.textLight05,
     },
     editTsAccordionBtnDanger: {
-      backgroundColor: colors.alert,
+      backgroundColor: colors.alertLight,
     },
     editTsAccordionBtnPrimary: {
       backgroundColor: colors.primary,
     },
     editTsAccordionBtnTextMuted: {
       fontFamily: fonts.bold,
-      fontSize: fontSizes.lg,
-      color: colors.textLight4,
+      fontSize: normalize(14),
+      color: colors.textLight5,
     },
     editTsAccordionBtnTextDanger: {
       fontFamily: fonts.bold,
-      fontSize: fontSizes.lg,
-      color: colors.white,
+      fontSize: normalize(14),
+      color: colors.alert,
     },
     editTsAccordionBtnTextPrimary: {
       fontFamily: fonts.bold,
-      fontSize: fontSizes.lg,
+      fontSize: normalize(14),
       color: colors.white,
     },
   });

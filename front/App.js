@@ -15,7 +15,7 @@ import {
 } from 'react-native-safe-area-context';
 import AlertHost from './components/common/AlertHost';
 import { SIDE_TAB_WIDTH, WIDE_MIN_WIDTH, useContentWidth } from './hooks/useContentWidth';
-import { colors } from './styles/colors';
+import { colors, fonts } from './styles/colors';
 import { appAlert } from './utils/appAlert';
 import { configureTimerNotificationHandler } from './utils/timerRunNotification';
 import { clearAuthMirror } from './utils/widget/widgetBridge';
@@ -43,7 +43,7 @@ const Tab = createBottomTabNavigator();
 
 const theme = {
   ...DefaultTheme,
-  colors: { ...DefaultTheme.colors, background: colors.white },
+  colors: { ...DefaultTheme.colors, background: colors.white, border: colors.textLight1 },
 };
 
 const linking = {
@@ -84,12 +84,12 @@ function Tabs() {
         tabBarPosition: wide ? 'left' : 'bottom',
         tabBarVariant: wide ? 'material' : 'uikit',
         tabBarLabelPosition: 'below-icon',
-        tabBarLabelStyle: { fontSize: 11, lineHeight: 15 },
+        tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 15 },
         tabBarStyle: wide ? { width: SIDE_TAB_WIDTH, minWidth: SIDE_TAB_WIDTH } : undefined,
         tabBarIconStyle: wide ? undefined : { height: 22 },
         tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: colors.primaryDark,
-        tabBarInactiveTintColor: colors.textLight5,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textLight4,
       }}
     >
       <Tab.Screen
@@ -116,8 +116,8 @@ function Tabs() {
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
-    'Baloo2-Regular': require('./assets/fonts/Baloo2-Regular.ttf'),
-    'Baloo2-Bold': require('./assets/fonts/Baloo2-Bold.ttf'),
+    'SUIT-Medium': require('./assets/fonts/SUIT-Medium.ttf'),
+    'SUIT-Bold': require('./assets/fonts/SUIT-Bold.ttf'),
   });
   const ready = fontsLoaded || fontError;
 

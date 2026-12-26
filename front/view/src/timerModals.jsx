@@ -39,19 +39,19 @@ import { useContentWidth } from '../../hooks/useContentWidth';
 
 // ── 공통 상수/유틸 ───────────────────────────────────────────
 const SUBJECT_COLORS = [
-  '#FFB5C2',
-  '#C4A77D',
-  '#7FCDCD',
-  '#87CEEB',
-  '#98D8A6',
-  '#B19CD9',
-  '#FFB366',
-  '#9FB5C7',
-  '#FFD166',
-  '#6EC6FF',
-  '#A3E635',
-  '#F9A8D4',
-  '#34D399',
+  '#E5707E',
+  '#B08A5B',
+  '#3FA9A0',
+  '#4C9FD0',
+  '#4FA96B',
+  '#8F78C8',
+  '#E88B3A',
+  '#7890A6',
+  '#D9A514',
+  '#4F86E0',
+  '#84AB3A',
+  '#D96BA6',
+  '#2F9E7E',
 ];
 const SUBJECT_PRESETS_KEY = '@timer_subject_presets_v1';
 const SUBJECT_PRESETS_MAX = 12;

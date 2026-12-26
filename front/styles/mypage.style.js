@@ -47,7 +47,6 @@ export const createMyPageStyles = (normalize, width) => {
       fontSize: normalize(fontSizes.xl),
       fontFamily: fonts.bold,
       color: colors.text,
-      fontWeight: '500',
     },
     menuSubtitle: {
       fontSize: normalize(fontSizes.lg),
@@ -108,19 +107,16 @@ export const createMyPageStyles = (normalize, width) => {
       fontSize: normalize(fontSizes.xxl),
       fontFamily: fonts.bold,
       color: colors.textLight4,
-      fontWeight: '600',
     },
     deleteButtonText: {
       fontSize: normalize(fontSizes.xxl),
       fontFamily: fonts.bold,
       color: colors.white,
-      fontWeight: '600',
     },
     confirmButtonText: {
       fontSize: normalize(fontSizes.xxl),
       fontFamily: fonts.bold,
       color: colors.white,
-      fontWeight: '600',
     },
     ttSkeletonCard: {
       marginHorizontal: normalize(16),
@@ -568,27 +564,21 @@ export const createNotificationSettingsStyles = (normalize, width) => {
       gap: normalize(6),
     },
     sectionHeaderText: {
-      fontSize: normalize(fontSizes.xl),
+      fontSize: normalize(fontSizes.xxl),
       fontFamily: fonts.bold,
-      color: colors.primary,
-      letterSpacing: 0.3,
+      color: colors.text,
     },
     sectionHeaderDescription: {
       fontSize: normalize(fontSizes.lg),
       fontFamily: fonts.regular,
-      color: colors.textLight3,
+      color: colors.textLight4,
       marginTop: normalize(3),
-      marginLeft: normalize(3),
       lineHeight: normalize(fontSizes.lg + 5),
     },
 
     card: {
       marginHorizontal: width * 0.04,
       backgroundColor: colors.white,
-      borderRadius: normalize(16),
-      paddingHorizontal: normalize(18),
-      borderWidth: 1,
-      borderColor: colors.textLight1,
     },
 
     notifRow: {
@@ -708,7 +698,6 @@ export const createNotificationSettingsStyles = (normalize, width) => {
       fontFamily: fonts.regular,
       color: colors.textLight4,
       marginBottom: normalize(6),
-      fontWeight: '500',
     },
     pwInputWrap: {
       flexDirection: 'row',
@@ -852,7 +841,6 @@ export const createScrapedPostsStyles = (normalize) => {
       fontSize: normalize(fontSizes.xl + 1),
       fontFamily: fonts.regular,
       color: colors.text,
-      fontWeight: '500',
       marginBottom: normalize(8),
     },
     postInfo: {
@@ -886,7 +874,6 @@ export const createScrapedPostsStyles = (normalize) => {
       fontSize: normalize(fontSizes.xl),
       fontFamily: fonts.regular,
       color: colors.textLight2,
-      fontWeight: '500',
     },
   });
 };
@@ -922,7 +909,6 @@ export const createMyPostsStyles = (normalize) => {
       fontSize: normalize(fontSizes.xl + 1),
       fontFamily: fonts.regular,
       color: colors.text,
-      fontWeight: '500',
       lineHeight: normalize(21),
       marginBottom: normalize(10),
     },
@@ -996,7 +982,6 @@ export const createMyPostsStyles = (normalize) => {
       fontSize: normalize(fontSizes.xl + 1),
       fontFamily: fonts.regular,
       color: colors.textLight2,
-      fontWeight: '500',
     },
   });
 };

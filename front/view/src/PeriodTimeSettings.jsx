@@ -12,10 +12,9 @@ import HourMinuteWheel from '../../components/common/HourMinuteWheel';
 import PeriodTimesSkeleton from '../../components/common/PeriodTimesSkeleton';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import Feather from '@expo/vector-icons/Feather';
-import { Ionicons } from '@expo/vector-icons';
 import SubHeader from '../frame/subHeader';
 import AppPopupModal from '../../components/common/AppPopupModal';
-import { colors } from '../../styles/colors';
+import { colors, fonts } from '../../styles/colors';
 import { getNormalize } from '../../styles/frame.style';
 import { createNotificationSettingsStyles } from '../../styles/mypage.style';
 import {
@@ -59,10 +58,9 @@ const PeriodTimeSettings = ({ navigation }) => {
     [normalize, width],
   );
 
-  const SectionHeader = ({ icon, title, description, Icon = Ionicons }) => (
+  const SectionHeader = ({ title, description }) => (
     <View style={ns.sectionHeader}>
       <View style={ns.sectionHeaderTopRow}>
-        <Icon name={icon} size={normalize(20)} color={colors.primary} />
         <Text style={ns.sectionHeaderText}>{title}</Text>
       </View>
       {description ? (
@@ -220,7 +218,6 @@ const PeriodTimeSettings = ({ navigation }) => {
         keyboardShouldPersistTaps="handled"
       >
         <SectionHeader
-          icon="time-outline"
           title="교시 시간 설정"
           description="각 교시의 시작·종료 시각을 설정하세요"
         />
@@ -283,7 +280,6 @@ const PeriodTimeSettings = ({ navigation }) => {
         {!!error && <Text style={styles.error}>{error}</Text>}
 
         <SectionHeader
-          icon="refresh-outline"
           title="시간표 초기화"
           description="저장된 학교와 시간표를 모두 지우고 처음부터 다시 설정할 수 있어요"
         />
@@ -429,13 +425,13 @@ function createStyles(normalize, width) {
     },
     periodTitle: {
       fontSize: normalize(13),
-      fontWeight: '700',
+      fontFamily: fonts.bold,
       color: colors.text,
     },
     deleteText: {
       fontSize: normalize(13),
       color: colors.alert,
-      fontWeight: '600',
+      fontFamily: fonts.bold,
     },
     timeRow: {
       flexDirection: 'row',
@@ -450,20 +446,21 @@ function createStyles(normalize, width) {
       paddingHorizontal: normalize(12),
     },
     timeFieldLabel: {
+      fontFamily: fonts.regular,
       fontSize: normalize(11),
       color: colors.textLight4,
       marginBottom: normalize(2),
     },
     timeFieldValue: {
       fontSize: normalize(16),
-      fontWeight: '700',
+      fontFamily: fonts.bold,
       color: colors.text,
       fontVariant: ['tabular-nums'],
     },
     tilde: {
       fontSize: normalize(16),
       color: colors.textLight4,
-      fontWeight: '600',
+      fontFamily: fonts.bold,
     },
     addBtn: {
       flexDirection: 'row',
@@ -475,27 +472,21 @@ function createStyles(normalize, width) {
       marginBottom: normalize(8),
       paddingVertical: normalize(6),
       paddingHorizontal: normalize(8),
-      borderWidth: 1,
-      borderColor: colors.primaryLight6,
       borderRadius: normalize(20),
-      backgroundColor: colors.primaryLight2,
+      backgroundColor: colors.primaryLight3,
     },
     addBtnText: {
       fontSize: normalize(13),
-      fontWeight: '600',
+      fontFamily: fonts.bold,
       color: colors.primaryDark,
     },
     resetCard: {
       marginHorizontal: width * 0.04,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: normalize(6),
-      paddingVertical: normalize(6),
-      paddingHorizontal: normalize(16),
-      borderRadius: normalize(160),
+      height: normalize(46),
+      borderRadius: normalize(14),
       backgroundColor: colors.alertLight,
-      borderWidth: 1,
-      borderColor: colors.alert,
     },
     resetTitleRow: {
       flexDirection: 'row',
@@ -512,11 +503,12 @@ function createStyles(normalize, width) {
     },
     resetTitle: {
       fontSize: normalize(15),
-      fontWeight: '700',
+      fontFamily: fonts.bold,
       color: colors.alertDark,
       textAlign: 'center',
     },
     resetSubtitle: {
+      fontFamily: fonts.regular,
       fontSize: normalize(12),
       lineHeight: normalize(17),
       color: colors.alertDark,
@@ -526,6 +518,7 @@ function createStyles(normalize, width) {
     error: {
       marginTop: normalize(10),
       marginHorizontal: width * 0.04,
+      fontFamily: fonts.regular,
       fontSize: normalize(13),
       color: colors.alertDark,
       lineHeight: normalize(18),
@@ -533,11 +526,12 @@ function createStyles(normalize, width) {
     resetModalTitle: {
       fontSize: normalize(18),
       color: colors.text,
-      fontWeight: '700',
+      fontFamily: fonts.bold,
       textAlign: 'center',
       marginBottom: normalize(10),
     },
     resetModalBody: {
+      fontFamily: fonts.regular,
       fontSize: normalize(14),
       color: colors.textLight4,
       textAlign: 'center',
@@ -558,7 +552,7 @@ function createStyles(normalize, width) {
     },
     resetModalCancelText: {
       fontSize: normalize(14),
-      fontWeight: '700',
+      fontFamily: fonts.bold,
       color: colors.textLight4,
     },
     resetModalDelete: {
@@ -571,7 +565,7 @@ function createStyles(normalize, width) {
     },
     resetModalDeleteText: {
       fontSize: normalize(14),
-      fontWeight: '700',
+      fontFamily: fonts.bold,
       color: colors.white,
     },
     modalBackdrop: {
@@ -589,7 +583,7 @@ function createStyles(normalize, width) {
     modalTitle: {
       textAlign: 'center',
       fontSize: normalize(16),
-      fontWeight: '700',
+      fontFamily: fonts.bold,
       color: colors.text,
       marginBottom: normalize(4),
     },
@@ -605,6 +599,7 @@ function createStyles(normalize, width) {
       height: normalize(180),
     },
     pickerItem: {
+      fontFamily: fonts.regular,
       fontSize: normalize(18),
       color: colors.text,
     },
@@ -621,12 +616,12 @@ function createStyles(normalize, width) {
     modalBtnCancel: {
       fontSize: normalize(16),
       color: colors.textLight4,
-      fontWeight: '600',
+      fontFamily: fonts.bold,
     },
     modalBtnOk: {
       fontSize: normalize(16),
       color: colors.primaryDark,
-      fontWeight: '700',
+      fontFamily: fonts.bold,
     },
     modalBtnOkDisabled: {
       color: colors.textLight3,
@@ -634,6 +629,7 @@ function createStyles(normalize, width) {
     pickerError: {
       marginHorizontal: normalize(20),
       marginBottom: normalize(10),
+      fontFamily: fonts.regular,
       fontSize: normalize(13),
       lineHeight: normalize(18),
       color: colors.alertDark,

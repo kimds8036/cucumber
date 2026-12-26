@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { colors } from '../../styles/colors';
+import { colors, fonts } from '../../styles/colors';
 import AppPopupModal from './AppPopupModal';
 import { appAlert } from '../../utils/appAlert';
 
@@ -13,7 +13,7 @@ function renderEmphasisText(message, words) {
     words.includes(part) ? (
       <Text
         key={`${part}-${index}`}
-        style={{ fontWeight: '700', color: colors.primaryDark }}
+        style={{ fontFamily: fonts.bold, color: colors.primaryDark }}
       >
         {part}
       </Text>
@@ -117,7 +117,7 @@ export default function AlertHost() {
           style={{
             fontSize: 18,
             color: colors.text,
-            fontWeight: '700',
+            fontFamily: fonts.bold,
             textAlign: 'center',
             marginBottom: 10,
           }}
@@ -128,8 +128,9 @@ export default function AlertHost() {
       {!!currentAlert?.message && (
         <Text
           style={{
-            fontSize: 14,
-            color: colors.textLight4,
+            fontFamily: fonts.regular,
+            fontSize: 15,
+            color: colors.textLight5,
             textAlign: 'center',
             lineHeight: 22,
             marginBottom: noteText ? 8 : 16,
@@ -141,8 +142,9 @@ export default function AlertHost() {
       {!!noteText && (
         <Text
           style={{
+            fontFamily: fonts.regular,
             fontSize: 12,
-            color: colors.textLight3,
+            color: colors.textLight4,
             textAlign: 'center',
             lineHeight: 16,
             marginBottom: 16,
@@ -167,12 +169,12 @@ export default function AlertHost() {
               key={`${text}-${idx}`}
               style={{
                 flex: buttons.length > 2 ? undefined : 1,
-                height: 42,
-                borderRadius: 10,
+                height: 46,
+                borderRadius: 14,
                 backgroundColor: isDestructive
                   ? colors.alert
                   : isCancel
-                    ? colors.textLight1
+                    ? colors.textLight05
                     : colors.primary,
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -183,8 +185,8 @@ export default function AlertHost() {
               <Text
                 style={{
                   fontSize: 14,
-                  fontWeight: '700',
-                  color: isCancel ? colors.textLight4 : colors.white,
+                  fontFamily: fonts.bold,
+                  color: isCancel ? colors.textLight6 : colors.white,
                 }}
               >
                 {text}

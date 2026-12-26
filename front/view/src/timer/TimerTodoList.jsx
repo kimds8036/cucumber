@@ -5,7 +5,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { colors } from '../../../styles/colors';
-import { tdb, formatHMS, lightenHex } from './timerHelpers';
+import { tdb, formatHMS } from './timerHelpers';
 
 export default function TimerTodoList({
   styles,
@@ -52,11 +52,7 @@ export default function TimerTodoList({
               style={[styles.subjectAccordionWrap, tdb('#FF6B35')]}
             >
               <View
-                style={[
-                  styles.subjectBlock,
-                  { backgroundColor: lightenHex(sub.color, 0.9) },
-                  tdb('#7B68EE'),
-                ]}
+                style={[styles.subjectBlock, tdb('#7B68EE')]}
               >
                 <TouchableOpacity
                   style={[styles.subjectRow, tdb('#20B2AA')]}
@@ -65,12 +61,6 @@ export default function TimerTodoList({
                   delayLongPress={350}
                   disabled={!isViewingToday}
                 >
-                  <View style={[styles.subjectBody, tdb('#DA70D6')]}>
-                    <Text style={styles.subjectName} numberOfLines={1}>
-                      {sub.name}
-                    </Text>
-                    <Text style={styles.subjectTime}>{totalStr}</Text>
-                  </View>
                   <TouchableOpacity
                     style={[
                       styles.subjectPlayBtn,
@@ -90,6 +80,12 @@ export default function TimerTodoList({
                       color={colors.white}
                     />
                   </TouchableOpacity>
+                  <View style={[styles.subjectBody, tdb('#DA70D6')]}>
+                    <Text style={styles.subjectName} numberOfLines={1}>
+                      {sub.name}
+                    </Text>
+                    <Text style={styles.subjectTime}>{totalStr}</Text>
+                  </View>
                   <TouchableOpacity
                     style={styles.subjectCollapseBtn}
                     onPress={() => toggleSubjectCollapsed(sub.id)}

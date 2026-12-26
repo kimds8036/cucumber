@@ -7,8 +7,8 @@ export default function TimerDayContentSkeleton({ normalize }) {
     <>
       <Skeleton
         width="100%"
-        height={normalize(156)}
-        borderRadius={normalize(16)}
+        height={normalize(208)}
+        borderRadius={normalize(24)}
         style={{ marginBottom: normalize(10) }}
       />
       <Skeleton

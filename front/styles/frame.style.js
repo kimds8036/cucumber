@@ -36,7 +36,7 @@ export const createHeaderStyles = (width, height) => {
       alignItems: 'center',
     },
     tabText: {
-      fontSize: normalize(fontSizes.heading + 6),
+      fontSize: normalize(22),
       fontFamily: fonts.bold,
       color: colors.text,
     },
@@ -96,11 +96,10 @@ export const createFooterStyles = (width, height) => {
       fontFamily: fonts.bold,
       color: colors.textLight2,
       marginTop: normalize(4),
-      fontWeight: '500',
     },
     activeTabText: {
       color: colors.text,
-      fontWeight: '500',
+      fontFamily: fonts.bold,
     },
   });
 };

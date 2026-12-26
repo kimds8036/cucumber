@@ -11,11 +11,12 @@ import {
 } from '../utils/saveImageToGallery';
 import AppPopupModal from '../components/common/AppPopupModal';
 import Feather from '@expo/vector-icons/Feather';
-import { colors } from '../styles/colors';
+import { colors, fonts } from '../styles/colors';
 import { TIMETABLE_SUBJECT_COLORS, timetableSubjectCellStyle } from '../styles/colors';
 import { getNormalize } from '../styles/mypage.style';
 import { createTimetableViewStyles } from '../src/screens/timetable/timetable.style';
 import { getMaxPeriodFromTimetableKeys } from '../src/screens/timetable/periodUtils';
+import { getKstWeekdayLabel } from '../utils/widget/timetablePayload';
 import TimetableSubjectCellText from './TimetableSubjectCellText';
 import { useContentWidth } from '../hooks/useContentWidth';
 
@@ -43,13 +44,8 @@ const TimetableView = ({
 }) => {
   const width = useContentWidth();
   const normalize = useMemo(() => getNormalize(width), [width]);
-  const styles = useMemo(
-    () =>
-      createTimetableViewStyles(normalize, {
-        dividerColor: colors.textLight1,
-      }),
-    [normalize],
-  );
+  const styles = useMemo(() => createTimetableViewStyles(normalize), [normalize]);
+  const today = getKstWeekdayLabel();
   const captureTimetableRef = useRef(null);
   const [showSaveModal, setShowSaveModal] = useState(false);
 
@@ -128,7 +124,9 @@ const TimetableView = ({
               <View style={styles.periodHeaderCell} />
               {DAYS.map((day) => (
                 <View key={day} style={styles.dayCell}>
-                  <Text style={styles.dayText}>{day}</Text>
+                  <Text style={[styles.dayText, day === today && styles.dayTextToday]}>
+                    {day}
+                  </Text>
                 </View>
               ))}
             </View>
@@ -166,44 +164,23 @@ const TimetableView = ({
             ))}
           </ViewShot>
 
-          <View style={styles.mergedFooterRow}>
-            <View style={styles.mergedFooterFullCell} pointerEvents="box-none">
-              <View style={styles.mergedFooterActionRow}>
-                <TouchableOpacity
-                  style={styles.refreshButton}
-                  onPress={onPeriodSettingsPress}
-                  activeOpacity={0.7}
-                >
-                  <Feather
-                    name="settings"
-                    size={16}
-                    color={styles.footerResetLabel.color}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.refreshButton}
-                  onPress={onNavigateToEdit}
-                  activeOpacity={0.7}
-                >
-                  <Feather
-                    name="edit"
-                    size={16}
-                    color={styles.footerResetLabel.color}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.refreshButton}
-                  onPress={handleSaveAsImage}
-                  activeOpacity={0.7}
-                >
-                  <Feather
-                    name="download"
-                    size={16}
-                    color={styles.footerResetLabel.color}
-                  />
-                </TouchableOpacity>
-              </View>
-            </View>
+          <View style={styles.actions}>
+            {[
+              { icon: 'edit-2', label: '편집', onPress: onNavigateToEdit },
+              { icon: 'clock', label: '교시 시간', onPress: onPeriodSettingsPress },
+              { icon: 'download', label: '사진 저장', onPress: handleSaveAsImage },
+            ].map(({ icon, label, onPress }) => (
+              <TouchableOpacity
+                key={label}
+                style={styles.action}
+                onPress={onPress}
+                activeOpacity={0.7}
+                accessibilityRole="button"
+              >
+                <Feather name={icon} size={normalize(15)} color={colors.textLight5} />
+                <Text style={styles.actionText}>{label}</Text>
+              </TouchableOpacity>
+            ))}
           </View>
         </View>
       </View>
@@ -217,7 +194,7 @@ const TimetableView = ({
           style={{
             fontSize: 18,
             color: colors.text,
-            fontWeight: '700',
+            fontFamily: fonts.bold,
             textAlign: 'center',
             marginBottom: 10,
           }}
@@ -226,6 +203,7 @@ const TimetableView = ({
         </Text>
         <Text
           style={{
+            fontFamily: fonts.regular,
             fontSize: 14,
             color: colors.textLight4,
             textAlign: 'center',
@@ -249,7 +227,7 @@ const TimetableView = ({
           <Text
             style={{
               fontSize: 14,
-              fontWeight: '700',
+              fontFamily: fonts.bold,
               color: colors.white,
             }}
           >

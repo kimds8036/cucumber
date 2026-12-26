@@ -120,7 +120,7 @@ export default function SchoolSetup({ navigation }) {
                 accessibilityRole="radio"
                 accessibilityState={{ checked: grade === value }}
               >
-                <Text style={styles.name}>{value}학년</Text>
+                <Text style={[styles.name, grade === value && styles.nameOn]}>{value}학년</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -140,7 +140,7 @@ export default function SchoolSetup({ navigation }) {
             onPress={save}
             disabled={!ready || saving}
           >
-            <Text style={styles.name}>
+            <Text style={[styles.name, styles.nameOn]}>
               {saving ? '시간표 불러오는 중' : '저장하고 시간표 불러오기'}
             </Text>
           </TouchableOpacity>
@@ -180,17 +180,18 @@ const createStyles = (normalize) =>
     search: { flex: 1, padding: normalize(16) },
     form: { padding: normalize(16) },
     input: {
-      borderWidth: 1,
-      borderColor: colors.textLight2,
-      borderRadius: normalize(12),
+      borderRadius: normalize(14),
+      backgroundColor: colors.textLight0,
       paddingHorizontal: normalize(14),
       paddingVertical: normalize(12),
+      fontFamily: fonts.regular,
       fontSize: normalize(15),
       color: colors.text,
     },
     message: {
       marginTop: normalize(16),
       textAlign: 'center',
+      fontFamily: fonts.regular,
       fontSize: normalize(13),
       color: colors.textLight6,
     },
@@ -201,14 +202,16 @@ const createStyles = (normalize) =>
     },
     picked: {
       padding: normalize(14),
-      borderRadius: normalize(12),
-      backgroundColor: colors.primaryLight3,
+      borderRadius: normalize(14),
+      backgroundColor: colors.textLight0,
     },
     name: { fontFamily: fonts.bold, fontSize: normalize(15), color: colors.text },
-    address: { fontSize: normalize(12), color: colors.textLight5 },
+    nameOn: { color: colors.white },
+    address: { fontFamily: fonts.regular, fontSize: normalize(12), color: colors.textLight5 },
     label: {
       marginTop: normalize(20),
       marginBottom: normalize(8),
+      fontFamily: fonts.regular,
       fontSize: normalize(13),
       color: colors.textLight6,
     },
@@ -217,15 +220,15 @@ const createStyles = (normalize) =>
       flex: 1,
       alignItems: 'center',
       paddingVertical: normalize(10),
-      borderRadius: normalize(12),
-      backgroundColor: colors.textLight05,
+      borderRadius: normalize(14),
+      backgroundColor: colors.textLight0,
     },
     gradeOn: { backgroundColor: colors.primary },
     save: {
       marginTop: normalize(28),
       alignItems: 'center',
       paddingVertical: normalize(14),
-      borderRadius: normalize(12),
+      borderRadius: normalize(14),
       backgroundColor: colors.primary,
     },
     saveOff: { opacity: 0.4 },

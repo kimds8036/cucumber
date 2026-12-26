@@ -21,7 +21,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { io } from 'socket.io-client';
-import { colors, hexToRgba, PROFILE_COLORS } from '../../styles/colors';
+import { useContentWidth } from '../../hooks/useContentWidth';
+import { colors, fonts } from '../../styles/colors';
 import { getDeviceId } from '../../utils/deviceId';
 import { SERVER_URL } from '../../utils/server';
 import MainHeader from '../frame/mainHeader';
@@ -30,7 +31,8 @@ const LIFE_MS = 8000;
 const MAX_ON_SCREEN = 30;
 const MAX_TEXT = 60;
 const BUBBLE_MAX_WIDTH = 260;
-const TINTS = Object.values(PROFILE_COLORS);
+/** 보낸 사람마다 다른 바탕색. 겹쳐도 뒤 글자가 비치지 않게 불투명하다. */
+const TINTS = ['#CDE8D3', '#CFE0FB', '#F9D3DC', '#FBDFC6', '#C9EAE4', '#E2D5F7'];
 
 /** 가린 사람. 앱을 끄면 풀린다. */
 const hiddenSenders = new Set();
@@ -65,26 +67,26 @@ function Bubble({ bubble, area, onDone, onLongPress }) {
   const maxWidth = Math.min(BUBBLE_MAX_WIDTH, area.width * 0.7);
   return (
     <Animated.View
-      style={[
-        styles.bubbleSlot,
-        { maxWidth, left: 16 + bubble.x * Math.max(0, area.width - maxWidth - 32) },
-        floating,
-      ]}
+      style={[styles.bubbleSlot, floating]}
+      pointerEvents="box-none"
     >
+      <View style={{ flex: bubble.x }} pointerEvents="none" />
       <Pressable
         onLongPress={() => onLongPress(bubble)}
-        style={[styles.bubble, { backgroundColor: hexToRgba(tintOf(bubble.senderId), 0.45) }]}
+        style={[styles.bubble, { maxWidth, backgroundColor: tintOf(bubble.senderId) }]}
         accessibilityHint="길게 누르면 신고하거나 가릴 수 있어요"
       >
         <Text style={styles.bubbleText} accessibilityLiveRegion="polite">
           {bubble.text}
         </Text>
       </Pressable>
+      <View style={{ flex: 1 - bubble.x }} pointerEvents="none" />
     </Animated.View>
   );
 }
 
 export default function FloatingChat() {
+  const gutter = useContentWidth() * 0.04;
   const socketRef = useRef(null);
   const [connected, setConnected] = useState(false);
   const [bubbles, setBubbles] = useState([]);
@@ -165,11 +167,14 @@ export default function FloatingChat() {
   return (
     <KeyboardAvoidingView style={styles.root} behavior="padding">
       <MainHeader title="두둥실" />
-      <Text style={styles.rule}>
-        모두가 함께 있는 방이에요. 말은 잠깐 떠 있다가 사라지고 어디에도 남지 않아요.
+      <Text style={[styles.rule, { paddingHorizontal: gutter }]}>
+        모두가 한 방에 있어요. 말은 8초쯤 떠 있다가 사라져요.
         길게 누르면 신고하거나 가릴 수 있어요.
       </Text>
-      <View style={styles.sky} onLayout={(e) => setArea(e.nativeEvent.layout)}>
+      <View
+        style={[styles.sky, { marginHorizontal: gutter }]}
+        onLayout={(e) => setArea(e.nativeEvent.layout)}
+      >
         {area
           ? bubbles.map((bubble) => (
               <Bubble
@@ -185,7 +190,7 @@ export default function FloatingChat() {
       <Text style={styles.notice} accessibilityLiveRegion="polite">
         {notice || (connected ? '' : '연결하는 중이에요')}
       </Text>
-      <View style={styles.inputRow}>
+      <View style={[styles.inputRow, { paddingHorizontal: gutter }]}>
         <TextInput
           style={styles.input}
           value={text}
@@ -205,7 +210,7 @@ export default function FloatingChat() {
           accessibilityRole="button"
           accessibilityLabel="보내기"
         >
-          <Ionicons name="arrow-up" size={22} color={colors.text} />
+          <Ionicons name="arrow-up" size={22} color={colors.white} />
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
@@ -213,21 +218,40 @@ export default function FloatingChat() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.primaryLight2 },
-  rule: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    fontSize: 12,
-    lineHeight: 18,
-    color: colors.textLight6,
+  root: {
+    flex: 1,
+    backgroundColor: colors.white,
   },
-  sky: { flex: 1, overflow: 'hidden' },
-  bubbleSlot: { position: 'absolute', bottom: 8 },
-  bubble: { borderRadius: 20, paddingHorizontal: 16, paddingVertical: 10 },
-  bubbleText: { fontSize: 16, lineHeight: 22, color: colors.text },
+  rule: {
+    paddingBottom: 12,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    lineHeight: 19,
+    color: colors.textLight5,
+  },
+  sky: {
+    flex: 1,
+    overflow: 'hidden',
+    borderRadius: 24,
+    backgroundColor: colors.primaryLight3,
+  },
+  bubbleSlot: {
+    position: 'absolute',
+    bottom: 8,
+    left: 16,
+    right: 16,
+    flexDirection: 'row',
+  },
+  bubble: {
+    borderRadius: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  bubbleText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 22, color: colors.text },
   notice: {
     minHeight: 20,
     textAlign: 'center',
+    fontFamily: fonts.regular,
     fontSize: 13,
     color: colors.textLight6,
   },
@@ -235,7 +259,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    paddingHorizontal: 16,
     paddingVertical: 10,
   },
   input: {
@@ -243,9 +266,10 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     paddingHorizontal: 18,
     paddingVertical: 12,
+    fontFamily: fonts.regular,
     fontSize: 16,
     color: colors.text,
-    backgroundColor: colors.white,
+    backgroundColor: colors.textLight05,
   },
   send: {
     width: 48,

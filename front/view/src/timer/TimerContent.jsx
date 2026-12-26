@@ -11,6 +11,7 @@ import {
   View,
   ScrollView,
   PixelRatio,
+  useWindowDimensions,
 } from 'react-native';
 import Animated, {
   useAnimatedProps,
@@ -74,9 +75,11 @@ export function TimerContent() {
     if (y < 0 || origY.value === y) return;
     origY.value = y;
   }, [origY]);
+  // 가로로 눕힌 휴대폰에서 카드를 고정하면 아래 목록이 보일 자리가 없다.
+  const canPin = useWindowDimensions().height >= 600;
   const chromeStuck = useDerivedValue(() => {
     const y = origY.value;
-    if (y <= 0) return false;
+    if (!canPin || y <= 0) return false;
     return scrollY.value >= y;
   });
   const inFlowChromeStyle = useAnimatedStyle(() => ({
@@ -208,10 +211,6 @@ export function TimerContent() {
     isRunning: timer.isRunning,
     activeSubjectId: timer.activeSubjectId,
     selectedDayKey: timer.selectedDayKey,
-    goPrevDay: timer.goPrevDay,
-    goNextDay: timer.goNextDay,
-    canGoNextDay: timer.canGoNextDay,
-    setShowCalendar: timer.setShowCalendar,
     handleSaveAsImage,
     toggleTimer: timer.toggleTimer,
     onPomodoroMode: timer.setPomodoroMode,

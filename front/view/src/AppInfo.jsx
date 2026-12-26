@@ -2,7 +2,7 @@ import React from 'react';
 import { ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SubHeader from '../frame/subHeader';
-import { colors } from '../../styles/colors';
+import { colors, fonts } from '../../styles/colors';
 import privacyPolicy from '../../docs/legal/privacy-policy.md';
 import chatRules from '../../docs/legal/chat-rules.md';
 
@@ -23,7 +23,7 @@ export default function Info({ navigation }) {
               accessibilityRole={heading ? 'header' : undefined}
               style={{
                 fontSize: heading ? 16 : 14,
-                fontWeight: heading ? '700' : '400',
+                fontFamily: heading ? fonts.bold : fonts.regular,
                 lineHeight: 22,
                 marginTop: heading ? 12 : 0,
                 color: heading ? colors.text : colors.textLight6,

@@ -21,7 +21,7 @@ export const tdb = (color) =>
   DEBUG_TIMER_LAYOUT_BORDERS ? { borderWidth: 1, borderColor: color } : null;
 
 export const HOURS = Array.from({ length: 24 }, (_, i) => i);
-export const TIMETABLE_GRAY = '#A6DA95';
+export const TIMETABLE_GRAY = '#7FBF93';
 export const TIMER_DAY_START_HOUR = 6;
 export const TIMER_HEARTBEAT_MS = 60 * 1000;
 export const TIMER_BACKGROUND_AUTO_CLOSE_MS = 15 * 60 * 1000;
